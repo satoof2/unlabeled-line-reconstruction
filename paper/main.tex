@@ -269,6 +269,12 @@ Finally, Theorem~\ref{th:missing}
 separates camera uniqueness from full reconstruction when the
 visibility pattern itself is unknown.
 
+The \href{https://github.com/satoof2/unlabeled-line-reconstruction}{Lean library}
+accompanying this paper includes the sharp thresholds and their
+lower bounds. The \hyperref[sec:lean]{formal verification section}
+links each result to its proof and specifies the assumptions used
+for decoding.
+
 \section{Ordered images and competing reconstructions}\label{sec:ordered}
 Let $Y_n=H^n$. Write $f_{n,m}$ for the ordered observation map on
 the valid open subset of $\Gr(2,4)^n\times(\PP^{11})^m$ and set
@@ -2004,40 +2010,59 @@ still have a different explanation using only nine. This is why a
 test based solely on counting the true complete tracks would give
 the wrong camera threshold when visibility is unknown.
 
-\section*{Formal verification in Lean}
+\section*{Formal verification in Lean}\label{sec:lean}
 
-The proofs and build instructions are available at
+The proofs use Lean~4.36.0 and mathlib v4.36.0. The repository
+contains build instructions and a guide to the declarations:
 \begin{center}
 \url{https://github.com/satoof2/unlabeled-line-reconstruction}
 \end{center}
+\newcommand{\leanproof}[1]{\href{https://github.com/satoof2/unlabeled-line-reconstruction/blob/4fe835708595c4daf1b071184c492e66c6dcc453/Unlabeled/#1.lean}{\texttt{#1}}}
+The module names below link to the corresponding Lean sources at
+revision \texttt{4fe8357}. All declarations are in the
+\texttt{Unlabeled} namespace.
 
-The Lean~4 library \texttt{Unlabeled} formalizes the complete-view
-and whole-image error thresholds (Theorems~\ref{th:main}
-and~\ref{th:errors}), the line and mixed error results
-(Theorems~\ref{th:line-errors} and~\ref{th:cameras} and
-Corollary~\ref{cor:mixed}), and the three-view deletion limits
-(Theorem~\ref{th:missing}). In the error bounds the genericity
-condition is imposed on the clean generator before the adversary
-chooses any replacements.
+\paragraph{Reconstruction.}
+For Theorem~\ref{th:main}, \leanproof{Complete} proves the
+complete-view threshold over both fields and counts the realizable
+matchings over $\CC$ below it. For Proposition~\ref{prop:degree},
+\leanproof{DegreeComplete} counts the $36$ complex solutions for
+general ordered data and checks simplicity by invertible derivatives
+in normalized local coordinates. For Proposition~\ref{prop:real},
+\leanproof{RealMatch} constructs nonempty Euclidean open sets in
+real coordinates on which all matchings are realizable.
+For Theorem~\ref{th:missing}, \leanproof{Missing} treats camera
+uniqueness and full reconstruction separately.
 
-The module \texttt{Unlabeled.LabelCost} compares the two models
-with the same cameras supplied to both explanations.
-With $n\ge9$, $b\ge1$ and $1\le c\le n$, the least
-number of views for generic world recovery is $2b+2$ when the
-labels are supplied and $(n+1)b+2$ when each explanation can assign
-the observations independently. The lower bounds use inequivalent
-worlds with identical cameras. This isolates the cost of unknown
-correspondence, $(n-1)b$ views.
+\paragraph{Error correction.}
+The genericity condition is imposed on the clean generator before
+the adversary chooses any replacements. The modules
+\leanproof{Errors}, \leanproof{LineErrors} and \leanproof{MixedErrors}
+give the sharp world recovery thresholds for whole images, individual
+lines and mixed errors, respectively (Theorems~\ref{th:errors}
+and~\ref{th:line-errors} and Corollary~\ref{cor:mixed}).
+Theorem~\ref{th:cameras} concerns a different question:
+\leanproof{CameraDistance} bounds camera disagreement on a fixed world.
 
-For Proposition~\ref{prop:degree}, the formal proof counts the
-$36$ complex solutions for general ordered data and checks simplicity
-by invertible derivatives in normalized local coordinates.
-The correctness proof for the finite decoder in
-Section~\ref{sec:line-errors} assumes exact equality tests and an
-oracle listing the required isolated solutions of polynomial systems.
-The library proves that such an oracle exists by classical choice.
-It supplies neither an executable polynomial solver nor a bound on
-its running time.
+The module \leanproof{LabelCost} supplies the same cameras to both
+explanations. For $n\ge9$, $b\ge1$ and $1\le c\le n$, the least
+number of views for generic world recovery is $2b+2$ when labels
+are supplied and $(n+1)b+2$ when each explanation assigns the
+observations independently. Both lower bounds use inequivalent
+worlds with identical cameras. The cost of unknown correspondence
+is therefore $(n-1)b$ views.
+
+\paragraph{Computation.}
+The finite decoder in Section~\ref{sec:line-errors} is proved
+correct in \leanproof{DecoderCorrect} for any oracle satisfying
+\leanproof{DecoderOracle}. It must decide equality exactly and list
+the solutions over the chosen field that are isolated after
+complexification, even for degenerate systems.
+The existence proof in \leanproof{OracleExistence} uses classical
+choice. It gives neither an executable polynomial solver nor a
+running-time bound. The formalization verifies the mathematical
+results used in the proofs. It does not certify the Python programs
+in Appendix~\ref{app:cert} or reproduce every individual example.
 
 \section{Conclusion and open problems}
 For $n\ge6$ free lines, $q_n$ complete views suffice to recover
