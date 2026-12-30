@@ -1,0 +1,2366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,68,103}
+\usepackage[colorlinks,allcolors=ink,pdftitle={Unlabeled Projective Line Reconstruction and Error Correction}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Unlabeled projective line reconstruction}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\tr}{^{\mathsf T}}
+\title{\bfseries Unlabeled Projective Line Reconstruction\\and Error Correction}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+We study unordered images of $n$ free spatial lines taken by independent
+unknown, uncalibrated projective cameras. With complete noiseless data,
+the least number of views for generic recovery of the matching, scene
+and cameras is $q_n=\lfloor(4n-15)/(2n-11)\rfloor+1$ for $n\ge6$.
+If an adversary replaces up to $t$ whole images, the sharp threshold
+for scene recovery is $q_n+2t$. For $n\ge9$ we also give each
+spatial line a budget of $b\ge1$ substitutions across the remaining
+images.
+The threshold becomes $(n+1)b+2+2t$ for every per-image limit
+from one to $n$. With substitutions alone, one view
+below the threshold at most two scenes are possible. If two occur,
+they differ in one line and all explanations agree on the cameras.
+Even when the scene is unique, the cameras can be ambiguous.
+We give the sharp maximum number of camera disagreements as a
+function of the per-image limit. The results hold over both the
+complex and real numbers. For three views with unknown deletions and known $n\ge10$,
+assuming each line appears at least once, camera uniqueness tolerates
+$n-10$ missing observations and full uniqueness tolerates $\min(1,n-10)$.
+\end{abstract}
+
+\section{Introduction}
+Take 22 photographs of nine spatial lines with unknown cameras.
+In each photograph an adversary can replace up to two image lines, with
+each spatial line targeted at most twice in total. Neither the
+correspondences nor the locations of the errors are given. For
+general scenes and cameras these photographs determine the scene.
+Yet a second explanation can change nine of the cameras, and adding
+arbitrarily many clean photographs need not resolve the ambiguity.
+
+The same count of 22 views arises from a different error budget.
+Replacing nine whole photographs requires 22 views for guaranteed
+scene recovery. If instead each spatial line can be targeted only
+once, 12 views suffice, however the nine substitutions are distributed.
+Only three photographs may remain intact, and those three alone
+cannot guarantee recovery.
+
+To see the difficulty, fix an order in the first of three images of
+nine lines. For general complex data, all $(9!)^2$ matchings in the
+other two images work, each with 36 reconstructions. All matchings can
+even coexist on a real open set. A fourth general view resolves the
+ambiguity. In the twelve-view example it is the surviving lines in
+the damaged photographs that supply the missing information. At
+eleven views, two explanations can still agree on all cameras and
+eight spatial lines while differing on the ninth.
+
+How much of a general scene can a different scene reproduce when it
+may choose new cameras and new assignments? We first bound the number
+of complete images the scenes can share. We then use partial matches
+to locate the one spatial line on which an ambiguity can persist.
+
+\paragraph{Model.}
+Let $H=\PP((\CC^3)^*)$ be the plane of image lines. A world
+$L=(L_1,\ldots,L_n)$ consists of two-dimensional subspaces of $\CC^4$.
+A camera $C$ is a $3\times4$ matrix of rank three up to nonzero scale.
+A view is \emph{valid} if $C|_{L_i}$ has rank two for every $i$ and the
+$n$ projected lines are distinct. For a basis $u_i,v_i$ of $L_i$ the
+image line has coordinates $[Cu_i\times Cv_i]$. A complete observation
+is the unordered set of these lines. Views are indexed. A realization
+uses every observation exactly once in its view. We quotient by
+\[
+ (L_i,C_j)\longmapsto (G L_i,C_jG^{-1}),\qquad G\in\PGL_4,
+\]
+and by a common renaming of the lines. A \emph{world} considered alone
+has the corresponding equivalence up to projectivity and renaming.
+The image coordinates are given. We impose no incidence constraints,
+common calibration, depth signs, field of view or noise model.
+
+\paragraph{Generic guarantees.}
+For each fixed finite problem size, a guarantee holds on a nonempty
+Zariski open set of the original generating parameters. It must hold
+against \emph{all} valid competing explanations, including special ones.
+Over $\RR$ we restrict to real generators outside a proper algebraic
+exceptional set and ask for real reconstruction. Sharpness means that
+no such open set can support the guarantee for a smaller number of views.
+A Euclidean open set of failures already suffices to disprove a real
+generic guarantee.
+
+\begin{theorem}[Complete views]\label{th:main}
+For $n\ge6$ put
+\begin{equation}\label{eq:q}
+ q_n=\left\lfloor\frac{4n-15}{2n-11}\right\rfloor+1,\qquad k_n=q_n-1.
+\end{equation}
+At $m\ge q_n$ generic complete views determine the correspondence,
+world and cameras uniquely. Below $q_n$ even the world has no generic
+uniqueness guarantee with the correct correspondence supplied.
+Over $\CC$ every one of the $(n!)^{m-1}$ matchings is realizable for
+general data below the threshold, for $m\ge1$.
+\end{theorem}
+
+\begin{theorem}[Whole-image errors]\label{th:errors}
+An adversary who sees the original sequence may replace at most $t$ of
+the $m$ sets by arbitrary images at the same indices. The sharp generic
+condition for unique world recovery over either field is
+\begin{equation}\label{eq:errors}
+                         m\ge q_n+2t .
+\end{equation}
+Maximum consensus attains this bound. The correspondence and cameras
+of all unchanged views are then determined relative to the recovered world.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+$n$ & $4n-15$ & $2n-11$ & Ordered fiber at $k_n$ views & $q_n$ & $q_n+2$\\
+\midrule
+6 & 9 & 1 & finite, multiple & 10 & 12\\
+7 & 13 & 3 & dimension 1 & 5 & 7\\
+8 & 17 & 5 & dimension 2 & 4 & 6\\
+9 & 21 & 7 & 36 simple points & 4 & 6\\
+$\ge10$ & $4n-15$ & $2n-11$ & dimension 7 & 3 & 5\\
+\bottomrule
+\end{tabular}
+\caption{General complex fibers modulo projective change of world coordinates.
+The last two columns give the view counts for zero and one whole-image replacement.}
+\label{tab:threshold}
+\end{table}
+
+There are $4n-15$ world parameters after taking the quotient and
+$2n-11$ image coordinates per view in excess of the camera parameters.
+The expression in \eqref{eq:q} is the first integer giving a strict
+surplus of constraints. A parameter count alone says little about their
+independence or the number of inverse branches. In particular, the
+strict inequality in the two balanced cases needs proof.
+
+\paragraph{Error models.}
+A substitution replaces an image line by an arbitrary line. In the
+line model each spatial line is charged at most $b$ times over the
+sequence and each view admits at most $c$ substitutions, $1\le c\le n$.
+The world thresholds in Table~\ref{tab:models} are independent of $c$.
+Camera uniqueness on the recovered world holds for $2c<n-5$ and can
+fail for $2c\ge n-5$ when $b\ge1$ and $n\ge9$
+(Theorem~\ref{th:cameras}). The mixed model also permits $t$
+whole-image replacements, exempt from the line limits.
+Locations and assignments are unknown. Received images may contain
+repetitions. We specify the assignment rules in Section~\ref{sec:line-errors}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Allowed errors & Range & Least $m$ & Result\\
+\midrule
+None & $n\ge6$ & $q_n$ & Theorem~\ref{th:main}\\
+Whole images & $n\ge6$ & $q_n+2t$ & Theorem~\ref{th:errors}\\
+Individual lines & $n\ge9,\ b\ge1$ & $(n+1)b+2$ & Theorem~\ref{th:line-errors}\\
+Both & $n\ge9,\ b\ge1$ & $(n+1)b+2+2t$ & Corollary~\ref{cor:mixed}\\
+\bottomrule
+\end{tabular}
+\caption{Minimum number of views for generic world recovery over
+either field. Both rows involving line substitutions hold for every
+$1\le c\le n$. When $b=0$ only the whole-image budget applies.}
+\label{tab:models}
+\end{table}
+
+\paragraph{From matched lines to unknown assignments.}
+Spetsakis and Aloimonos \cite{SA87} studied the recovery of motion and
+structure from line correspondences in three views. Hartley
+\cite{H94,Hartley} developed a linear method for uncalibrated projective
+reconstruction. Thirteen matched lines suffice to determine the 27
+tensor entries up to scale by linear equations. Our three-view result
+uses the nonlinear constraints on those entries and allows every
+image to arrive in an independent order.
+
+With the matching supplied, Larsson, {\AA}str\"om and Oskarsson
+\cite[Sec.~7.1, footnote~4]{Larsson} reported 36 solutions for nine
+lines in three views. Kiehn, Ahlb\"ack and Kohn
+\cite[Sec.~5 and supplementary material, pp.~21, 24 of arXiv v2]{PLMP}
+classify projective point-line minimal problems with complete visibility.
+Their tables give 36 for this case and 114 for six lines in nine views.
+They use numerical monodromy and report additional Gr\"obner basis
+checks for up to four views. Our six-line proof uses two regular real
+lifts and does not depend on the exact nine-view degree.
+
+Unknown assignments also arise when one side of the imaging
+problem is given. Brown, Windridge and Guillemaut \cite{BrownLines}
+estimate a calibrated pose from a known three-dimensional model
+and unmatched image features, including lines. Their global
+optimization problem concerns a single pose. Our fixed-world
+question asks how many cameras can change simultaneously while
+respecting a common budget for each spatial line.
+
+Wagner \cite[Prop.~2.2]{Wagner} describes unlabeled image points
+for fixed cameras by taking unions over permutations in ordered
+coordinates. In a linear setting, Tsakiris and Peng \cite{HS} study
+identifiability on a subspace under finitely many linear transformations.
+Here the permutations act on a nonlinear image variety, and each
+point of that variety may itself have several reconstructions.
+Both the assignments and the fibers must therefore be controlled.
+
+\paragraph{Other forms of unlabeled recovery.}
+For known random linear measurements, Unnikrishnan, Haghighatshoar
+and Vetterli \cite{UHV} give a uniform recovery guarantee under
+unknown ordering. Peng and Tsakiris \cite{PTNoise} treat subspace
+arrangements and establish local stability under noise in the
+single-subspace case. A closer analogue of our permutation action
+occurs in unlabeled principal component analysis \cite{UPCA}.
+Each column of a generic low-rank matrix can be permuted independently,
+and a common row permutation remains unobservable. In our problem
+the columns are views and the constraint is joint realizability by
+projective cameras. A geometric precedent for allowing even the
+competing incidence pattern to vary is generic unlabeled global
+rigidity \cite{GTT}, where the data are unordered edge lengths.
+
+\paragraph{Contributions and proof strategy.}
+Theorem~\ref{th:main} treats all $n\ge6$ with both the cameras and
+the scene unknown. Two questions drive the proof. Which independent
+permutations preserve the ordered image variety? How many reconstructions
+remain once the order is fixed? For six and nine lines a new view separates
+finitely many competing worlds by their one-view varieties
+(Sections~\ref{sec:world}, \ref{sec:six} and \ref{sec:nine}).
+For seven and eight lines, varying one camera reveals how the conormal
+spaces of the other images change. This rules out a competing branch
+whose world varies with the cameras (Section~\ref{sec:conormal}).
+For ten or more lines, a commutator argument yields a stronger
+recognition statement. Even the subsets of ten observations chosen
+independently in three images must come from the same ten lines
+(Proposition~\ref{prop:ten}).
+
+Over the reals we construct an open set on which all three-view
+matchings coexist for nine lines and deduce the eight-line case
+(Proposition~\ref{prop:real}). For error correction we construct two
+inequivalent worlds sharing $q_n-1$ ordered images while meeting
+separately prescribed generic conditions on both generators
+(Lemma~\ref{lem:two-worlds}). This gives the geometric lower bound
+needed for Theorem~\ref{th:errors}. For individual substitutions
+we use the total budget to find views with enough common projections
+to constrain competing worlds. Three such views usually suffice for
+the initial dimension bound. One exceptional case uses four. Once
+$n-1$ lines agree, a weighted count gives the threshold and its
+equality cases. With the world fixed, the distinction between five
+and six common projections governs the camera ambiguity.
+Finally, Theorem~\ref{th:missing}
+separates camera uniqueness from full reconstruction when the
+visibility pattern itself is unknown.
+
+\section{Ordered images and competing reconstructions}\label{sec:ordered}
+Let $Y_n=H^n$. Write $f_{n,m}$ for the ordered observation map on
+the valid open subset of $\Gr(2,4)^n\times(\PP^{11})^m$ and set
+\[
+ V_{n,m}=\overline{\im f_{n,m}}\subset Y_n^m,\qquad
+ D_L=\overline{\{f_{n,1}(L,C):C\text{ valid}\}}\subset Y_n .
+\]
+We use Zariski closure. These varieties are irreducible, and the
+constructible images contain dense open subsets of their closures.
+The same statements hold after restricting the source to any dense open.
+Validity matters at exceptional points, particularly in scoring errors.
+
+Let $\Gamma_m=(S_n)^m$ permute line positions independently in each
+view and let $\Delta S_n$ be the diagonal subgroup. Every element of
+$\Delta S_n$ preserves $V_{n,m}$. For $g\in\Gamma_m$ a general ordered
+input $h\in V_{n,m}$ admits $gh$ as an actual ordered realization if
+and only if $gV_{n,m}=V_{n,m}$. Indeed, in the unequal case
+$V_{n,m}\cap g^{-1}V_{n,m}$ is proper by irreducibility and equality of
+dimensions. In the equal case intersect the open set of realizable inputs
+with its inverse translate. We can do so simultaneously for the finite
+group. Thus the group statement to be proved is
+\begin{equation}\label{eq:stab}
+ \Stab_{\Gamma_m} V_{n,m}=
+ \begin{cases}\Gamma_m&m<q_n,\\ \Delta S_n&m\ge q_n.\end{cases}
+\end{equation}
+Even when the stabilizer is diagonal, the fiber for the identity
+permutation could contain several projective classes. We address this
+second question explicitly in each case.
+
+\begin{lemma}[Two views and the projective action]\label{lem:two}
+For any fixed pair of cameras with distinct centers, a general pair of
+image lines lifts to a unique line. For $n\ge6$, general ordered two-view
+data have a seven-dimensional family of reconstructions modulo projectivity.
+A projectivity preserving two cameras of distinct centers is the identity.
+\end{lemma}
+\begin{proof}
+The back-projection of $x$ is the plane with equation $C\tr x$.
+Each of two general planes avoids the other center. Their intersection
+is the required line. This gives a rational inverse on an open set,
+independently for each line. A projectivity preserving both cameras acts
+on their dual row spaces by scalars which agree on the intersection.
+The spaces span the dual world, proving triviality. A general pair of
+ordered images cannot come from coincident centers, since then a plane
+homography would relate the images and its orbit has dimension at most
+eight, less than $2n$. Thus the two cameras can vary in an open set of
+dimension 22 and the orbit removes 15. The construction also works locally
+over $\RR$.
+\end{proof}
+
+\begin{lemma}[Control of all lifts]\label{lem:generic}
+Suppose $m\ge2$ and $\dim V_{n,m}=4n+11m-15$. Above a general point
+there are finitely many projective classes of valid ordered lifts.
+Any prescribed finite list of invariant generic open conditions on
+the generators holds for every such lift.
+\end{lemma}
+\begin{proof}
+The projection to any two views is dominant by Lemma~\ref{lem:two}.
+We may exclude homographically related pairs, also after permutations.
+Every remaining lift has a free projective orbit of dimension 15.
+An invariant proper closed subset of the source has dimension at most
+$4n+11m-1$, so its image on this locus has dimension at most
+$4n+11m-16$. The general fiber has dimension 15. Each orbit is locally
+closed, irreducible and open in its closure, which must be a component
+of that fiber. Two disjoint orbits cannot both be dense open in the
+same component. This proves finiteness.
+\end{proof}
+
+We will apply this argument also to invariant constructible exceptions
+with proper closure. When a normalized chart has only finitely many
+choices, the union of the exceptional loci from its choices still has
+smaller dimension. Over $\RR$, the source has Zariski dense real points
+by its affine charts. Once an ordered equivalence between two real lifts
+is unique over $\CC$, conjugation fixes it. Dividing a representative
+matrix by a nonzero entry yields a real matrix. This observation will
+justify descent in every uniqueness assertion.
+
+\section{Recovering a world from its one-view variety}\label{sec:world}
+The variety $D_L$ is the line resectioning variety of a fixed
+configuration. Connelly and Shehu \cite[Def.~2.3 and Thm.~2.4]{Resection}
+include generic incidence rank 11 in their general-position hypotheses
+and identify the vanishing ideal by saturation. We derive that rank
+directly for six general lines. The key inverse question here is
+whether two different configurations can give the same variety.
+
+\begin{prop}\label{prop:world}
+For a general ordered world of $n\ge6$ lines, $D_L$ has dimension 11
+and trivial permutation stabilizer. It determines $L$ among general
+ordered worlds up to projectivity. Given this world, a general unordered
+view determines its assignment and camera uniquely.
+\end{prop}
+\begin{proof}
+We first treat six lines. Stack the following pairs of rows into a square
+matrix, using row-major camera coordinates.
+\[
+ R_L(h)=\left[\begin{matrix}h_i\tr\otimes u_i\tr\\ h_i\tr\otimes v_i\tr\end{matrix}\right]_{i=1}^6,
+ \qquad F_L(h)=\det R_L(h).
+\]
+Incidence gives $F_L=0$ on $D_L$.
+For each perfect matching of the six indices assign the three standard
+coordinate vectors to the three pairs, repeating a vector within a pair.
+The determinant then equals
+\begin{equation}\label{eq:matching}
+ \prod_{\{i,j\}\text{ in the matching}}g_{ij},\qquad
+ g_{ij}=\det[u_i,v_i,u_j,v_j].
+\end{equation}
+Exchanging row pairs has positive sign. In particular the polynomial is
+nonzero and has degree two in each block.
+
+\smallskip\noindent\emph{The whole determinant hypersurface.}
+General lines are pairwise skew and no five have a common transversal.
+Indeed a transversal has four parameters and meeting it imposes a divisor
+condition independently on each line. Every component of $F_L=0$
+has dimension 11. We bound the dimension of images admitting an invalid
+nonzero kernel matrix.
+\begin{itemize}
+\item At rank three, two skew lines cannot have the same uncollapsed
+image since they would lie in one back-projection plane. A failure
+of validity therefore requires a collapsed line. Choose its index
+from the six possibilities. The center moves on that line in one
+dimension and misses the other five. For fixed center the camera is
+a projective isomorphism from the projectivized quotient by the center
+to the image plane, giving $\dim\PGL_3=8$ parameters. The assigned
+line through the collapsed point adds one, for a total of ten.
+\item At rank two, count the image tuples directly. Every world line
+disjoint from the kernel line maps onto the same image line. Unless
+the kernel is a world line, at most four world lines meet it.
+For each possible set of exceptional indices, allow their image lines
+to be arbitrary. The common line and those four entries take at most
+$2+4\cdot2=10$ parameters. This bound already covers every choice of
+kernel. If the kernel equals one world line, the other five images
+coincide and the bound drops to $2+2=4$.
+\item At rank one the kernel plane contains at most one world line.
+The remaining image lines pass through a common point. Choosing the
+point, five members of its pencil and one arbitrary image line gives
+at most $2+5+2=9$ parameters.
+\end{itemize}
+Thus each component is generically valid and irreducibility of the
+camera space gives $V(F_L)=D_L$. The general camera fiber is finite
+and is open in a projectivized linear kernel. Hence $\rank R_L=11$
+there and the camera is unique. For a left null vector $w$ choose a
+nonzero pair $(w_{i1},w_{i2})$. By the adjugate formula the differential
+in block $i$ is proportional by a nonzero factor to
+$\delta h_i\tr C(w_{i1}u_i+w_{i2}v_i)$. This is nonzero since the
+restriction of $C$ is injective. The equation is reduced, so equality
+of the hypersurfaces implies proportionality of the determinants.
+
+\smallskip\noindent\emph{Separating worlds.}
+With a volume form fixed, the wedge pairing on $\bigwedge^2\CC^4$
+is nondegenerate and symmetric. The $g_{ij}$ are its Gram entries on
+$p_i=u_i\wedge v_i$. Every invertible symmetric zero-diagonal matrix
+of size six arises this way by congruence of forms, since nonzero
+isotropic bivectors in dimension four are decomposable. Thus the
+fifteen off-diagonal weights can vary freely on an open set.
+
+If two determinants are proportional, the ratios $b_{ij}$ of the
+weights satisfy for distinct indices
+\[
+ b_{ij}b_{kl}=b_{ik}b_{jl}=b_{il}b_{jk}
+\]
+by completing each pairing with the same remaining edge. Taking
+$a_1^2=b_{12}b_{13}/b_{23}$ and $a_i=b_{1i}/a_1$ for $i>1$ gives
+$b_{ij}=a_i a_j$. Rescaling the bivectors makes the Gram matrices
+equal. General sextuples are bases, so an orthogonal transformation
+relates them. The exterior square representation of $\mathrm{SL}_4$
+covers $\mathrm{SO}_6$ since it has finite kernel (an element of the
+kernel fixes every two-plane), both groups have dimension 15 and
+$\mathrm{SO}_6$ is connected. The other component is obtained by
+composing with signed complementation of the coordinate bivectors.
+This is an isometry of determinant $-1$ and sends a two-plane to
+its annihilator under coordinate duality.
+
+Duality can be detected by $F_L$. Specialize the lines to the six
+edges of the coordinate tetrahedron and use as camera columns four
+planar points with no three collinear. The joining lines give $F_L=0$.
+For the dual configuration the edges are complementary. Each candidate
+camera column would have to lie on the three sides of a triangle, so
+each column is zero. The dual determinant is nonzero. Nonvanishing
+at this specialization implies nonvanishing for a general world
+and a general camera by polynomiality in local bases. This removes
+the second orthogonal component.
+
+\smallskip\noindent\emph{Permutations and larger worlds.}
+A permutation fixing the hypersurface scales the vector of matching
+products. Its multiplier raised to the order of the permutation equals
+one. We exclude ratios of distinct matching products equal to roots of
+unity whose orders divide the order of \emph{some element of $S_6$}.
+This finite exclusion is open and nonempty by freedom of the weights.
+No exclusion of roots of arbitrary order is used. Every matching is
+therefore fixed individually. Each edge is the intersection of the
+three matchings containing it, so all vertices are fixed.
+
+Projection to any six positions gives precisely the corresponding
+six-line variety by properness and density. For two different subsets
+these hypersurfaces are generically distinct under any identification.
+Vary a line $i$ exclusive to one subset. A ratio in
+\eqref{eq:matching} varies as a nonzero constant times $g_{ij}/g_{ik}$,
+which is nonconstant since a line can meet $L_j$ and miss $L_k$.
+The other hypersurface stays fixed. Hence a stabilizing permutation
+preserves every six-subset, forcing the identity for $n>6$.
+
+Finally a projectivity fixing five general lines individually is trivial.
+Use complementary first and second two-planes and the graph of the
+identity as the third. The remaining action is simultaneous conjugation
+on the graph matrices. Two general matrices have only scalar common
+centralizer, as seen by diagonalizing one. Consequently the projectivities
+obtained on sextuples sharing the first five lines agree. Camera
+uniqueness follows from any six lines. A general point avoids all
+intersections of $D_L$ with its distinct permuted copies, giving assignment
+uniqueness as well.
+\end{proof}
+\section{Six lines and the extra view}\label{sec:six}
+The next argument will also apply to nine lines. Its premise involves
+the ordered map only.
+\begin{lemma}[Separation by a view]\label{lem:extra}
+Suppose $k\ge2$, $4n-15=k(2n-11)$, and $f_{n,k}$ is dominant.
+Then a general $(k+1)$-view sequence is uniquely reconstructible
+with unknown correspondences.
+\end{lemma}
+\begin{proof}
+The first $k$ images are general in the ambient product. Each ordering
+gives finitely many classes by Lemma~\ref{lem:generic}. For all orderings
+simultaneously, their worlds and their individual views satisfy
+Proposition~\ref{prop:world}. In particular two different candidates,
+with first image order fixed, have different unordered worlds. Indeed,
+after identifying their worlds, each image forces its assignment and
+camera, and the first fixes the common naming.
+
+Condition on the first $k$ generators and let $L$ be the true world.
+For every different candidate $M$ and every renaming $\sigma$,
+$D_L\cap\sigma D_M$ has dimension at most ten by
+Proposition~\ref{prop:world}. A general next camera on $L$ avoids
+this finite union. This conditional argument excludes a constructible
+bad locus of smaller dimension in the full source, since over the
+general prefix the bad choices have dimension at most ten in the
+eleven-dimensional camera space. On $L$ the last view has a unique
+assignment and camera.
+\end{proof}
+
+\begin{prop}\label{prop:six}
+The map $f_{6,9}$ is dominant and generically finite modulo
+projectivity. There exists a nonempty Euclidean open set of real
+ordered nine-view inputs with two regular lifts having inequivalent
+unordered worlds.
+\end{prop}
+\begin{proof}
+We give an integer witness. Write bases as two rows. Take the two
+coordinate two-planes and the four row spaces $[I_2\mid T]$ with
+\[
+ T=I_2,\quad
+ \begin{pmatrix}1&4\\-1&4\end{pmatrix},\quad
+ \begin{pmatrix}-1&4\\-4&-2\end{pmatrix},\quad
+ \begin{pmatrix}3&-4\\-2&2\end{pmatrix}.
+\]
+Call this world $A$ and its coordinate annihilator world $B$.
+For each of the following vectors $z$, let $k$ be its first nonzero
+position and use camera rows $z_k e_i\tr-z_i e_k\tr$ for $i\ne k$
+in increasing order. The rows of the array are the nine centers.
+\[
+ \begin{pmatrix}
+ -3&-1&-14&20\\
+ -1&-2&-4&0\\
+ 22&-22&19&-20\\
+ -2&-1&-1&0\\
+ 1&-2&0&-1\\
+ -5&-4&-6&4\\
+ -5&-14&-8&-15\\
+ 1&0&2&-2\\
+ 0&2&-1&10
+ \end{pmatrix}
+\]
+Use these cameras on $A$. For $B$ solve $R_B(h)C=0$ in vectorized
+coordinates for the resulting images. Appendix~\ref{app:cert} specifies
+the exact checks and supplies integer camera representatives through
+the accompanying certificate. The last center uses the second coordinate
+as pivot. Both lifts give identical ordered lines and are valid.
+
+To check regularity, differentiate $h_i\tr C u=0$ for both basis
+vectors $u$ with the images fixed. The resulting rows act by
+\begin{equation}\label{eq:jac}
+                h_i\tr(\delta C)u+h_i\tr C\,\delta u .
+\end{equation}
+As $Cu_i,Cv_i$ are independent, the two functionals on the image
+tangent space given by their pairing with $\delta h_i$ are independent.
+Thus the matrix in \eqref{eq:jac} has the rank of the imaging
+differential, even with redundant basis and scale variables.
+Stacking the nine blocks with separate cameras gives rank 108 at
+each lift. Finally the extra camera on $A$
+\[
+ \begin{pmatrix}2&3&4&5\\-1&7&9&-5\\8&7&3&4\end{pmatrix}
+\]
+gives a view for which $R_B$ is nonsingular at every permutation.
+Thus the unordered worlds differ. These nonvanishings persist in
+neighborhoods of the two lifts. The real submersion theorem gives
+overlapping open images of these neighborhoods. Full rank also proves
+complex dominance, and the balanced dimension gives finiteness by
+Lemma~\ref{lem:generic}.
+\end{proof}
+
+Lemma~\ref{lem:extra} now gives uniqueness at ten views. In particular
+the argument needs neither a numerical count of all branches nor a
+parity hypothesis in the six-line case.
+
+\section{Seven and eight lines via conormal spaces}\label{sec:conormal}
+Here the shorter sequence leaves a positive-dimensional family.
+We show that a competing inverse branch at the threshold cannot change
+its world when just one true camera moves.
+
+\subsection{Two differential tests}
+Work in local complex coordinates modulo $\PGL_4$ as in the last part
+of Proposition~\ref{prop:world}. Diagonalize the fourth graph with
+distinct eigenvalues and set one off-diagonal entry of the fifth
+graph to one using diagonal conjugation. The order of eigenvalues
+gives only a finite choice. Cameras have bottom right entry one in
+the chart. Write $f_j=f_{n,j}$ here, and let $m$ be the threshold
+in the following table. The ranks are established below.
+\[
+\begin{array}{c|c|c|cc|ccc}
+ n&m&\dim\text{ world}&\rank df_{m-1}&\rank df_m&
+ d&b&c\\ \hline
+ 7&5&13&56&68&1&3&2\\
+ 8&4&17&48&61&2&5&3
+\end{array}
+\]
+The number $d$ is the dimension of the normalized fiber of $f_{m-1}$.
+At a general generator with images $h$, define subspaces of
+$E_j=T^*_{h_j}Y_n$ by
+\[
+ N_j=\Ann(\im d_{C_j}h_j),\qquad
+ P_j=\operatorname{pr}_j\Ann(\im df_m)\subseteq N_j.
+\]
+The single camera differential has rank 11, so $\dim N_j=b=2n-11$.
+The full conormal projects injectively since the differential on
+omitting view $j$ is surjective. Thus $\dim P_j=c=2nm-\rank df_m$.
+At a smooth general image $P_j$ is intrinsic to $V_{n,m}$.
+
+For a varying subspace $S\subset E$, we regard its derivative as a
+map $S\to E/S$ obtained by differentiating local sections modulo $S$.
+The ambient space $E_1$ stays fixed in both tests.
+\begin{lemma}\label{lem:tests}
+The displayed ranks and the following tests hold generically.
+\begin{enumerate}
+\item[(A)] Vary only $C_m$. The map to $P_1\in\Gr(c,N_1)$ has
+differential of rank at least $d+1$. For eight lines the images
+of the resulting maps $P_1\to N_1/P_1$ together span $N_1/P_1$.
+\item[(B)] On the fiber fixing the first $m-1$ ordered images, every
+nonzero normalized tangent $v$ gives $dN_1(v):N_1\to E_1/N_1$
+of rank at least one for seven lines and at least three for eight.
+\end{enumerate}
+The same statements hold after permuting view indices.
+\end{lemma}
+\begin{proof}
+We describe the certificate in detail since (B) for eight lines
+quantifies over a complex projective line of directions.
+Let $J_j$ be the matrix of \eqref{eq:jac} for the first $j$ views
+in the normalized coordinates. Use $h_i=Cu_i\times Cv_i$ in each
+view and keep its third coordinate fixed at its base value in a local
+image chart. The image part $U$ of the incidence differential is block
+diagonal with rows the first two entries of $(Cu)\tr$ for the two
+basis vectors. Its blocks are invertible when the third coordinates
+are nonzero. Thus $df_j=-U^{-1}J_j$ with the corresponding blocks.
+The inputs in Appendix~\ref{app:cert} give the stated maximal ranks
+modulo $p=1\,000\,003$, including each camera rank.
+
+For (A) write $J=J_m$ and normalize a left kernel frame $H_0$ by
+$H_0 E=I_c$, where $E$ consists of the last $c$ coordinate columns.
+Differentiating gives
+\[
+ \dot H_0=[-H_0\dot J\ \ 0][J\ E]^{-1}.
+\]
+Here $\dot J$ includes the change of the cross product representing
+the last image. If $R$ is the first $2n$ columns of $H_0$, then
+$RU_1$ represents $P_1$, with $U_1$ constant. For a column basis
+$K$ of $\ker R$, the matrix $\dot R K$ records the Grassmannian
+derivative independently of changes of frame. Flatten each matrix
+into a row to measure the rank of the differential. Stacking the
+unflattened matrices measures the dimension of the sum of the images.
+The nonzero minors in Appendix~\ref{app:cert} give (A).
+
+For (B) take the first camera block $T$ in the first view of
+$J_{m-1}$ and a left kernel frame $Z$ of $T$. Differentiate $ZU_1$
+along $v\in\ker J_{m-1}$ and restrict to the columns of $U_1^{-1}T$,
+which span the annihilator of $N_1$. Since $ZT=0$, this gives
+\begin{equation}\label{eq:pencil}
+             M(v)=Z(\dot U_1 U_1^{-1}T-\dot T).
+\end{equation}
+Here we keep each $h_i$ fixed in $\dot T$. The raw derivative of
+the cross product along the fiber is a multiple of $h_i$. That multiple
+can vary with $i$ and must be removed when using the fixed chart for
+$U_1$. In contrast, in (A) row rescaling in the moving last block
+does not change the projection to the fixed first block.
+For seven lines one entry is nonzero
+on a generator. For eight lines take a basis $v,w$ and form
+$aM(v)+b'M(w)$. Four of its cubic minors have independent evaluations
+at four arguments, as certified in the appendix. The minors therefore
+span all binary cubics, so they have no common zero in $\PP^1_\CC$.
+
+All elimination steps use rational operations with certified nonzero
+denominators. A nonzero residue proves nonvanishing in characteristic
+zero after clearing denominators. The maximal ranks fix the dimensions
+of the kernels used in subsequent steps. The certificates thus prove
+open conditions on an irreducible chart. Relabeling views and intersecting
+the finitely many opens proves the final assertion.
+\end{proof}
+
+\subsection{Comparing branches}
+\begin{prop}\label{prop:middle}
+For $(n,m)=(7,5),(8,4)$ the stabilizer is diagonal and the general
+ordered fiber consists of one projective class.
+\end{prop}
+\begin{proof}
+Take $g=(\sigma_j)$ stabilizing $V_{n,m}$, including possibly the
+identity. At a general image $h$ compare an arbitrary lift $(x,C)$
+of $h$ with an arbitrary lift $(y,B)$ of $gh$, using $x,y$ for
+normalized worlds. Lemmas~\ref{lem:generic} and \ref{lem:tests}
+apply to both. In normalized charts the maps have full column rank
+equal to the dimension of the smooth image, so the lifts are local
+analytic inverse branches. Pull back the second conormal spaces by
+the permutations, indicating them by primes. Since the projected conormal is intrinsic, we obtain
+\[
+             P=P_1=P'_1\subset I=N\cap N',\qquad N=N_1,\ N'=N'_1 .
+\]
+We may work where the intersection dimension is locally constant.
+Indeed, in the algebraic relation between the two normalized lifts,
+restrict each dominating component to its open locus of constant
+generic rank. The omitted loci have lower-dimensional image by
+generic finiteness. There are only finitely many components.
+
+Vary $C_m$ alone. Then $N$ is constant, whereas $(y,B_1,\ldots,B_{m-1})$
+varies on a fiber of dimension $d$. If $\dim I=c$, then $P=I$ is
+determined by $N'$ with $N$ fixed. Constant-rank intersection is
+analytic locally, so the variation of $P$ has rank at most $d$,
+contrary to (A).
+
+The only intermediate dimension $c<\dim I<b$ occurs for eight
+lines with $\dim I=4$. Let $v'$ denote the induced tangent to the
+shorter fiber. Extend each element of $I$ to a local section of the
+intersection and differentiate. The section stays in the constant $N$,
+so
+\[
+                 dN'(v')(I)\subset (N+N')/N'.
+\]
+The right side has dimension one and $I$ has codimension one in $N'$.
+Hence $\rank dN'(v')\le2$. Test (B) forces $v'=0$ in every direction.
+Then $N'$ is constant along the variation and $P$ stays in a fixed
+four-plane. Its derivative images lie in the one-dimensional $I/P$,
+contradicting (A).
+
+Thus $N'=N$ locally. Test (B) again gives $v'=0$. Changing the moving
+and observed views proves that $y$ is locally independent of every
+camera when $x$ is fixed. Varying each camera freely and taking
+Zariski closures gives
+\[
+                    \sigma_jD_x=D_y\qquad (1\le j\le m).
+\]
+Indeed a Euclidean open set of cameras is Zariski dense and both
+varieties are irreducible of dimension 11. Triviality of the stabilizer
+of $D_x$ gives equality of all $\sigma_j$. For $g=1$ the same argument
+identifies the ordered worlds by Proposition~\ref{prop:world}, then
+identifies their cameras. This proves both assertions.
+\end{proof}
+\section{Three views and nine lines}\label{sec:nine}
+\subsection{Transfer and camera identification}
+For a general triple of cameras $\cC$ write $X_{\cC}\subset H^3$
+for the closure of the images of a single moving line. This is the
+line multiview variety studied by Breiding et al.\
+\cite[Thms.~2.1 and 2.5]{LMV}. Its determinantal ideal for general
+cameras is described in \cite[Thm.~1.1]{Ideals}. By
+Lemma~\ref{lem:two} it is an irreducible fourfold birational to
+any two image factors. Use dual world coordinates and normalize
+the camera transposes to
+\begin{equation}\label{eq:trans}
+ P x=(Ax,qx),\qquad Q y=(Dy,ry),\qquad R z=(z,0),
+\end{equation}
+where $q,r$ are nonzero rows. Eliminating the last coordinate between
+the first two planes gives the transfer rule
+\begin{equation}\label{eq:T}
+ T(x,y)=(ry)Ax-(qx)Dy,\qquad T(x,y)\in\langle z\rangle .
+\end{equation}
+For general $x,y$ the third image is $[T(x,y)]$ and $X_{\cC}$
+is the graph closure. Zero evaluation in \eqref{eq:T} requires care
+when solving for cameras.
+
+The line constraint and recovery of a projective camera triple with
+linearly independent centers from its trifocal tensor are classical
+\cite[Props.~13 and 15]{Kileel}. We start one step earlier, with the
+graph closure alone. The slice ranks below recover the transfer tensor
+up to scale from this graph and give a direct camera reconstruction.
+
+\begin{lemma}\label{lem:transfer}
+The variety $X_{\cC}$ determines a general camera triple up to
+projectivity among general triples. Inequivalent such triples have
+intersection of their varieties of dimension at most three. At the
+true general cameras, a triple assembled from observations of more
+than one true line does not belong to $X_{\cC}$ for general generators.
+\end{lemma}
+\begin{proof}
+For nonzero $x$ the slice $T(x,\cdot)$ has rank one if $qx=0$
+and rank at least two otherwise. Indeed $A|_{\ker q}$ and
+$D|_{\ker r}$ are injective, and in the latter case one may restrict
+to $\ker r$. The opposite slices give the analogous test for $r$.
+No slice is identically zero. Thus a common factor of the three
+coordinates cannot have bidegree $(1,0)$ or $(0,1)$, and bidegree
+$(1,1)$ would force one-dimensional value span. Unique factorization
+now shows that equal rational maps have proportional polynomial triples.
+The slices recover $[q],[r]$. Aligning their scales, $T'=\lambda T$
+implies
+\[
+      A'=\lambda A+wq,\qquad D'=\lambda D+wr
+\]
+by restricting first to the two kernels and then comparing at a
+general pair. This is exactly the dual projectivity with block rows
+$(\lambda I_3,w)$ and $(0,1)$ preserving $R$ up to scale.
+The dimension bound follows by irreducibility. Finally a mixed
+triple uses at most two views of each contributing line. Its entries
+vary freely in six dimensions at fixed general cameras, by independent
+variation of the lines and Lemma~\ref{lem:two}.
+\end{proof}
+
+\subsection{Counting the balanced fiber}
+Aholt and Oeding \cite[Computation~6.1]{AO} report degree 297 for
+the trifocal variety. A general linear section of complementary
+dimension and the equations imposed by nine matched lines are different
+intersection problems. Larsson et al.\ \cite[Sec.~7.1, footnote~4]{Larsson}
+already pointed out the discrepancy with their count of 36 and the
+role of degeneracies. We derive 36 below by classifying the zeros of
+\eqref{eq:T} on a projective bundle. In particular, the numbers of
+extraneous solutions refer to this specific system of equations.
+
+\begin{prop}\label{prop:degree}
+Nine ordered triples of general complex image lines have exactly
+36 simple reconstructions modulo projectivity. Their camera classes
+are distinct. For real data in this generic locus the number of real
+reconstructions is even.
+\end{prop}
+\begin{proof}
+We first compactify \eqref{eq:T}, then remove its extraneous solutions.
+Over $B=\PP^2_q\times\PP^2_r$ the spaces of scalar bilinear forms
+\[
+ W_{q,r}=\{a(x)r(y)+q(x)d(y):a,d\text{ linear}\}
+\]
+form a rank-five subbundle of the trivial bundle of bilinear forms.
+Let $E=W^{\oplus3}$ and $\pi:M=\PP_B(E)\to B$ parametrize lines in
+the fibers. Thus $\dim M=18$ and points are $([q],[r],[T])$.
+For chosen representatives $q,r$ the kernel of the presentation of
+$T$ consists of $(wq,wr)$. Together with overall scale this gives
+exactly the residual action in Lemma~\ref{lem:transfer}. On the ordinary
+locus the representation therefore has no finite multiplicity.
+
+General data preclude coincident centers of any pair. Moreover the
+argument of Lemma~\ref{lem:generic} excludes from the fibers of general
+ambient data any prescribed invariant proper closed locus of valid
+generators, even before dominance is proved. Here its image dimension
+is at most $69-1-15=53<54$. We can in particular assume that no true
+line of any valid lift meets a baseline joining two centers. This makes
+the planes of a pair distinct and the last coordinates $qx_i,ry_i$
+nonzero. All valid lifts must therefore occur in our presentation.
+
+\smallskip\noindent\emph{Exceptional tensors.}
+Each of the nine constraints $T(x_i,y_i)\bmod\langle z_i\rangle=0$
+is two sections of $\OO_M(1)$ for fixed data. We first exclude two
+types of tensor that could give larger incidence fibers.
+If $T=v g(x,y)$, then at least eight pairs annihilate $g$ since the
+$z_i$ are distinct. Eight general pairs annihilate a unique bilinear
+form up to scale and that form has rank three. To see the open condition,
+use the six off-diagonal matrices $e_i e_j\tr$ and the two matrices
+$(e_i+e_3)(e_i-e_3)\tr$ for $i=1,2$. They span the trace-zero
+matrices. But every form in $W_{q,r}$ has rank at most two.
+If $A|_{\ker q}=0$, then $T=q(x)D'y$. At least seven $qx_i$ are
+nonzero. An invertible $D'$ would relate seven general pairs by a
+homography. At rank two at least six of their $z_i$ would be collinear
+since at most one $y_i$ is in the kernel. Rank one was excluded above.
+Interchanging the factors excludes $D|_{\ker r}=0$.
+
+For every remaining tensor the allowed data for one track have dimension
+at most four. If $T\ne0$ at the pair, $z$ is determined. On the chart
+$qx=ry=1$ the zero equations are affine linear in four variables.
+If consistent, their linear part has rank equal to the dimension of
+the value span, at least two, by translating a zero to the origin.
+When $qx=0$ and $ry\ne0$ one needs $Ax=0$, leaving at most finitely
+many $x$ on $\PP(\ker q)$, and likewise on the opposite chart.
+When both vanish the pair has dimension two. Thus the zero pairs
+always have dimension at most two even when $z$ is free to add two more.
+
+Consequently a prescribed proper closed subset of $M$ contributes
+dimension at most $17+9\cdot4=53$ after the preceding exclusions.
+For general data we may assume at every solution that the two kernel
+restrictions are injective with distinct two-dimensional images
+spanning $\CC^3$. These conditions hold, for example, when
+$q=r=e_3\tr$, $A=[e_1\ e_2\ 0]$, $D=[e_2\ e_3\ 0]$.
+With just one last coordinate zero, $T$ is now nonzero and the data
+dimension drops to three. With both nonzero and $T=0$ the affine
+linear part has rank three, again giving at most three parameters
+including $z$. A single drop suffices to miss general data.
+
+\smallskip\noindent\emph{Two types of track.}
+In an ordinary track $qx,ry,T(x,y)$ are nonzero. We may exclude
+$Qy\in\im P$ and $Px\in\im Q$ as additional proper conditions on
+the pair. This ensures that the intersection line avoids the first
+two centers. It avoids the third since $qx\ne0$. In a base track
+$qx=ry=0$ and $z$ is free. Generically $Ax,Dy,z$ are independent,
+since the first two vary in distinct two-planes and $z$ is arbitrary.
+Failure again costs a dimension. Such a track gives three independent
+back-projection planes, so it has no spatial line.
+
+At ordinary tracks, varying $z$ spans the two residual directions.
+At base tracks vary $qx,ry$ through $x,y$ to get $-Dy,Ax$ modulo
+$\langle z\rangle$, also independent. These variations are independent
+across tracks. The total incidence on this open locus is smooth
+of dimension $18+54-18=54$. By generic smoothness in characteristic
+zero, dominant components have reduced zero-dimensional general fibers,
+and the others miss general data. Projectivity gives a finite zero
+scheme, possibly empty so far. In particular the actual sections can
+be counted by their top intersection even though their coefficients
+are constrained.
+
+\smallskip\noindent\emph{Intersection and subtraction.}
+At most two base tracks occur since no three of the general $x_i$
+are collinear. Prescribe $j=0,1,2$ specific base tracks. This cuts
+$B$ down to $B_j\simeq\PP^{2-j}\times\PP^{2-j}$. At each such track
+the two original differential equations with fixed data are an
+invertible combination of $d(qx_i),d(ry_i)$. Replacing the two
+sections by the base conditions thus preserves simplicity.
+
+Write $u,v$ for the hyperplane classes of the factors. The presentation
+of $W$ gives
+\[
+0\longrightarrow\OO(-1,-1)\longrightarrow
+ \OO(-1,0)^3\oplus\OO(0,-1)^3\longrightarrow W\longrightarrow0 .
+\]
+For $\xi=c_1(\OO_M(1))$ the projective bundle formula
+$\pi_*(\xi^{14+a})=[1/c(E)]_a$ in the lines convention
+\cite[Ch.~3]{Fulton} gives the number containing the prescribed tracks as
+\[
+ N_j=\int_{\pi^{-1} B_j}\xi^{18-2j}
+ =[u^{2-j}v^{2-j}]\frac{(1-u-v)^3}{(1-u)^9(1-v)^9}.
+\]
+Simultaneously reversing both signs gives the same coefficients because
+the extracted total degree $4-2j$ is even. Expansion gives
+$(N_0,N_1,N_2)=(297,33,1)$. There are 36 points with exactly two
+base tracks and $9\cdot33-2\cdot36=225$ with exactly one. Hence
+\begin{equation}\label{eq:36}
+                    297-9\cdot33+\binom92=36
+\end{equation}
+ordinary points remain. Lifting $T$ by a local linear splitting and
+intersecting the planes gives an inverse in local coordinates.
+Distinct points give distinct camera classes, and each class fixes
+the reconstructed lines. This proves dominance and simplicity.
+
+For real input in this open set, conjugation permutes the 36 points. At a fixed point
+choose real representatives of $q,r,T$ and solve the real linear
+system for $A,D$. The resulting intersections are real. Nonfixed
+points occur in pairs, proving parity.
+\end{proof}
+
+For nine lines the first three images therefore have $36(9!)^2$
+different unordered worlds, by the all-lifts argument of
+Lemma~\ref{lem:extra}. For general real generators at least two occur
+in the true ordering. A fourth view gives uniqueness by that lemma.
+
+\section{A tenth line and the permutation group}\label{sec:ten}
+\begin{prop}[Recognition of ten-line subsets]\label{prop:ten}
+In three general complete views of $n\ge10$ lines, choose ten
+observations in each view. A valid joint explanation of these subsets
+exists exactly when the three selections come from the same ten world
+lines. In that event the matching, cameras and selected lines are unique.
+\end{prop}
+\begin{proof}
+First suppose $n=10$ and a proposed alignment contains one correct
+triple. Put it last. The first nine true tracks give general data, so
+all their realignments together have only finitely many candidate camera
+classes. All satisfy the generic conditions of Lemma~\ref{lem:transfer}
+by Lemma~\ref{lem:generic} and Proposition~\ref{prop:degree}. Holding the
+first nine generators fixed, the last line moves densely in $X_{\cC}$
+at the true cameras. Every inequivalent candidate imposes membership
+in a subvariety of dimension at most three. Even if its rational
+transfer is undefined, validity still implies membership in its graph
+closure. These finitely many proper conditions are avoided. Equivalently
+the bad incidence has dimension at most $69+3<69+4$ before normalizing
+the true generators. At the true cameras no mixed triple is possible
+and the lines are recovered by two-view intersection. This also proves
+uniqueness for the correct ordering. In particular $\dim V_{10,3}=58$.
+
+It remains to exclude a symmetry with no correct triple. Suppose the
+stabilizer contained a nondiagonal element. Multiplication by a common
+permutation gives $g=(1,a,b)$, with, say, $a(i)\ne i$. Choose
+$j\notin\{i,a(i)\}$ and $s=(i\ j)$. The commutator with $(s,s,s)$ is
+\[
+           (1,asa^{-1}s^{-1},bsb^{-1}s^{-1}).
+\]
+It is nonidentity because $asa^{-1}$ moves $a(i)$ whereas $s$ does
+not. The union of the supports lies in
+$\{i,j,a(i),a(j),b(i),b(j)\}$. There is a common fixed index.
+This element of the stabilizer would thus yield a generically realizable
+incorrect alignment with a correct triple, already excluded. The
+argument takes commutators in the stabilizer of the variety, where
+closure under composition holds. Accidental alignments at a single
+input need not form a group.
+
+For larger $n$, suppose only $c\le9$ world lines are common to all
+three selections. Their complete images are dominant in $H^{3c}$
+by projecting the nine-line problem. Conditional on general cameras
+and these $c$ lines, each other contributing line supplies at most two
+images, which vary freely by Lemma~\ref{lem:two}. Thus the selected
+data are dominant in $H^{30}$, of dimension 60. They avoid the finite
+union of permuted copies of $V_{10,3}$ of dimension 58. When $c=10$
+the first part applies. There are finitely many selections, so the
+conclusion holds simultaneously.
+\end{proof}
+
+Every ten proposed tracks in a full realization must pass this test.
+Consequently all triples are correct, the cameras are fixed by any ten
+and the remaining lines follow by intersection.
+
+\paragraph{Completion of the upper bounds.}
+For any $n\ge6$ the threshold reconstruction fixes the world. Each extra
+general image then has a unique assignment and camera by
+Proposition~\ref{prop:world}. Alternatively, projecting a symmetry to
+any threshold-sized set of views forces equality of its components
+there. The shorter maps are dominant by Proposition~\ref{prop:six},
+Lemma~\ref{lem:tests}, Proposition~\ref{prop:degree} and
+Lemma~\ref{lem:two}, respectively, followed by forgetting views.
+Their constructible images contain opens whose finitely many permuted
+translates have nonempty intersection. This proves \eqref{eq:stab}
+and the complex matching count in Theorem~\ref{th:main}. It also gives
+\[
+              \dim V_{n,m}=\min\{2nm,4n+11m-15\}.
+\]
+Real uniqueness follows by the descent argument of
+Section~\ref{sec:ordered}. We next prove sharpness for world recovery.
+\section{Shared images and sharp error correction}\label{sec:consensus}
+\begin{lemma}[Two generic prefixes]\label{lem:two-worlds}
+Put $k=k_n$. In each of two copies of the valid $k$-view source
+prescribe any dense Zariski open set in advance. There are generators
+in the respective opens, over $\CC$ or over $\RR$, with the same
+ordered images and inequivalent unordered worlds.
+\end{lemma}
+\begin{proof}
+For seven, eight and at least ten lines the normalized fiber at a
+general point of the shorter problem has dimension respectively
+$1,2,7$, by the ranks in Lemma~\ref{lem:tests} and the two-view
+construction. Choose one generator in both opens. The differential
+in the original parameters is surjective. Its kernel has dimension
+15 plus the indicated dimension. With the world fixed, each camera
+is uniquely determined locally by Proposition~\ref{prop:world}.
+The set of lifts with the same unordered world is locally contained
+in finitely many projective orbits, since one may try each renaming
+and a general view has unique assignment. Hence the local fiber contains
+another world in the prescribed open. Over $\RR$ the submersion theorem
+applies before any normalization, with a real orbit of dimension 15.
+This avoids an assumption that the fourth graph is diagonalizable
+over $\RR$.
+
+For nine lines take general ordered triples. The 36 classes are
+inequivalent even as unordered worlds, by Proposition~\ref{prop:world}
+on every lift. For real data choose a general real generator so parity
+supplies another real class. For prescribed opens that are not invariant,
+first saturate each by projective changes of coordinates. The resulting
+opens are invariant, so Lemma~\ref{lem:generic} applies. A real orbit
+meeting an open over $\CC$ also has a real representative in it, by
+density of real projectivities.
+
+For six lines take the two submersions of Proposition~\ref{prop:six}
+on small neighborhoods where the worlds stay separated by the extra
+camera. The set of pairs of lifts having equal images is locally a
+smooth fiber product. Both projections are submersions since either
+lift can follow any small image variation. The preimage of either
+prescribed open is therefore dense and open there in the Euclidean
+topology. Their intersection is nonempty, also over $\RR$.
+\end{proof}
+
+This proves the remaining lower bound of Theorem~\ref{th:main} at $k$
+and at every smaller length by restricting to a common subsequence,
+pulling back any prescribed opens before the construction. The table
+then yields \eqref{eq:q} for all $n$. In particular
+$(4n-15)/(2n-11)=2+7/(2n-11)$ lies strictly between two and three
+for $n\ge10$.
+
+\paragraph{From shared views to distance.}
+A world can generate many different sequences because each camera
+can move. Fix a general clean sequence of length $m\ge q_n$. Every
+valid sequence from a different world has Hamming distance at least
+$m-q_n+1$ from it, by applying Theorem~\ref{th:main} to all subsets
+of $q_n$ indices. The classical distance criterion \cite{Hamming}
+then suggests the bound $m-q_n+1\ge2t+1$. For sharpness we need
+two possible clean sequences from different worlds in the prescribed
+generic sets. Lemma~\ref{lem:two-worlds} supplies their shared part.
+We use maximum consensus, a standard objective in robust geometric
+estimation \cite{Li}, with exact agreement of a complete image as
+the unit of consensus.
+
+\begin{proof}[Proof of Theorem~\ref{th:errors}]
+For a received sequence $(S_j)_{j=1}^m$, score a world $W$ by
+\[
+ s(W)=\#\{j:\ \text{some valid camera on }W
+                   \text{ gives exactly the set }S_j\}.
+\]
+The quantifier ranges over the reconstruction field. Ill-formed sets
+give no vote. Membership in a Zariski closure cannot replace the
+existence test. To maximize the score, enumerate subsets of indices
+and within-view bijections, impose incidence and the open rank and
+distinctness conditions, and choose a feasible subset of maximum size.
+The tests are polynomial feasibility problems, with real feasibility
+required in the real model.
+
+Impose Theorem~\ref{th:main} on every $q_n$-subset of the clean sequence
+before the adversary acts. Write $A$ for its world and $e\le t$ for the
+number replaced. No other world can explain more than $k=q_n-1$
+unchanged views. Therefore
+\begin{equation}\label{eq:score}
+ s(A)\ge m-e,\qquad s(W)\le k+e\quad(W\ne A),\qquad
+ s(A)-s(W)\ge m-k-2e .
+\end{equation}
+At \eqref{eq:errors} the last bound is positive. The assignments and
+cameras of unchanged views now follow from Proposition~\ref{prop:world}.
+
+For necessity let $M=k+2t$. Prescribe dense open conditions separately
+on two \emph{full clean} sequences of length $M$, including uniqueness
+on every $q_n$-subset whenever possible. Forget their last $2t$ cameras.
+The projection of each open contains a dense open in the prefix source.
+For prefixes there the allowed extensions are nonempty open subsets of
+the product of camera spaces, so real prefixes admit real extensions
+by density. Use Lemma~\ref{lem:two-worlds} with these two prefix opens.
+We obtain worlds $A,B$ sharing the same $k$ images $H$ and extend
+each with its own $2t$ cameras. Form the received word by the rule
+\[
+\begin{array}{c|ccc}
+ \text{indices} &1,\ldots,k & k+1,\ldots,k+t & k+t+1,\ldots,M\\ \hline
+ \text{clean for } A&H&U_A&V_A\\
+ \text{clean for } B&H&U_B&V_B\\ \hline
+ \text{received}&H&U_A&V_B
+\end{array}
+\]
+Each additional image of one sequence is impossible for the other
+world, since otherwise it and $H$ would contradict uniqueness on
+$q_n$ views of the first sequence. Both worlds score $k+t$. A third
+world can take at most $k$ votes from $(H,U_A)$ and at most $t$ more.
+Thus both interpretations maximize consensus, and any rule applied
+to this one received word must fail for at least one clean sequence.
+
+For every smaller positive $m$ restrict the two clean words and the
+received word to the same $m$ indices. This cannot increase either
+replacement count. Any desired generic conditions on the shorter clean
+words can be imposed by pullback to length $M$ at the outset. This
+proves sharpness for arbitrary decoders, including $t=0$.
+\end{proof}
+
+For example, six lines and eleven received images with one replacement
+can produce a ten-to-ten tie. Twelve images guarantee a score of at
+least eleven against at most ten. Even above the threshold an adversary
+can substitute another view of the true world. In general neither the
+changed indices nor their original cameras or images can be inferred.
+\section{Individual line replacements and mixed errors}\label{sec:line-errors}
+
+Whole-image consensus gives a damaged image no credit for the lines
+it retains. To use those lines we compare the assignments in two
+explanations of the same received data. We first allow only individual
+line replacements.
+
+\paragraph{Assignments and budgets.}
+Let $n\ge9$ and let $b\ge1$ be an integer. Each received image is a
+multiset of $n$ image lines. Temporarily number its occurrences, including
+separate numbers for equal entries. An explanation consists of a world,
+a valid clean camera sequence and, in each image, a bijection from the
+world labels to the occurrences. A label incurs an error if the value
+assigned to it differs from its clean projection. Each label incurs
+at most $b$ errors across the sequence and each view at most $c$
+errors, where $1\le c\le n$ is an integer. The charge belongs to
+the spatial line whose projection was replaced, even if the inserted
+value copies another projection. All choices may depend on the entire
+clean sequence. Each explanation chooses its own bijections and error
+locations. At $c=n$ an adversary may replace all projections in a
+view, spending one unit of every line's budget.
+
+\paragraph{Which entries are corrupted?}
+In an array with lines as rows and views as columns, $b$ and $c$
+bound the number of errors in each row and column. Such bounds
+appear in robust principal component analysis \cite{AltProj}.
+Hand, Lee and Voroninski \cite{HLVSfM} allow arbitrary corruptions
+with degree bounds on both sides of a camera--point graph. They
+recover locations and structure with known orientations under
+probabilistic assumptions on the geometry and graph. In our setting
+the row index of a received occurrence is itself a choice made by
+each explanation. Even with the same world and cameras, two
+assignments can charge different labels for the same occurrence.
+
+\begin{theorem}[World recovery under line substitutions]\label{th:line-errors}
+For $n\ge9$, $b\ge1$ and every $1\le c\le n$, the sharp generic
+condition for unique recovery of the unordered world over either
+field is
+\begin{equation}\label{eq:line-threshold}
+                         m\ge (n+1)b+2 .
+\end{equation}
+At $m_0=(n+1)b+1$ there are at most two worlds. If two occur, they
+agree on $n-1$ lines after alignment and all explanations agree on
+the cameras. This ambiguity is attainable with $c=1$ and both
+generators in separately prescribed dense open sets.
+\end{theorem}
+
+We prove sufficiency for $c=n$ and necessity for $c=1$. The
+conditional statement at $m_0$ leaves open the camera ambiguity
+when the world is unique. Theorem~\ref{th:cameras} quantifies it.
+
+\paragraph{The cost of losing the labels.}
+For comparison, supply both the cameras and the labels of every
+received entry, keeping the same budgets. Then $2b+2$ views are
+necessary and sufficient. Two explanations agree on at least $m-2b$
+entries of each row. Two correct projections determine the line
+by Lemma~\ref{lem:two}. Conversely, at $2b+1$ views move one line
+in its first back-projection plane, preserving validity by a small
+perturbation. In the remaining views receive its old projection
+$b$ times and its new projection $b$ times. Each explanation
+charges only that row. With unknown assignments the lower bound
+in Theorem~\ref{th:line-errors} still uses identical cameras on
+both sides. Thus even supplying the cameras leaves a gap of
+$(n-1)b$ views between the labeled and unlabeled thresholds.
+
+\subsection{How much can two explanations share?}
+Call the true world $A$ and the competing world $B$. Generality is
+imposed only on $A$ and its clean cameras. For the equality case we
+record two open conditions on this generator. For each line of $A$,
+its back-projection planes in any two views are distinct, and no four
+camera centers are coplanar. Each condition is nonempty since we can
+choose the centers freely, in particular in distinct planes through
+a given line. For fixed $n,m$ we intersect these finitely many dense
+opens before any errors are chosen.
+
+In view $j$, strike out every received occurrence charged by at
+least one explanation. Write $d_j$ for the number struck out,
+$0\le d_j\le n$. The survivors give a partial bijection of size
+$n-d_j$ from labels of $B$ to labels of $A$ whose projections
+agree. Call it the \emph{common matching}. Distinguishing occurrences
+makes this well defined even with repeated values. The decoder
+need not know the matchings.
+
+For $m\ge m_0$ we have, with $x_+=\max(x,0)$,
+\begin{equation}\label{eq:survivors}
+ \sum_j d_j\le2nb,\qquad
+ E=\sum_j(2-d_j)_+\ge\sum_j(2-d_j)\ge2m-2nb\ge2b+2 .
+\end{equation}
+Each view with $d_j>2$ contributes negatively to the signed sum.
+Retaining this distinction will be essential at $b=1$.
+
+A partial bijection from $B$ to $A$ is \emph{realized by a projectivity}
+if one projectivity takes each indicated spatial line to its partner.
+We allow such bijections independently of the images. Two elementary
+facts will let us pass from agreement of projections to agreement
+of lines.
+
+\begin{lemma}[Agreement on five and six lines]\label{lem:overlap}
+Let $A$ be general. A projectivity taking an ordered quintuple of
+distinct lines of $A$ to another such quintuple preserves the five
+indices individually and is the identity. Hence two partial bijections
+realized by projectivities and sharing at least five domain labels
+of $B$ agree on their overlap and are realized by the same projectivity.
+
+Let $T$ be an ordered sextuple in $A$ and $U$ any ordered sextuple
+admitting a valid view. If $T,U$ are not projectively equivalent in
+the given order, the set of valid cameras on $T$ whose ordered images
+are also obtainable from $U$ has dimension at most ten.
+\end{lemma}
+\begin{proof}
+With the determinants of \eqref{eq:matching}, the ratio
+\[
+        \rho_{ijkl}=\frac{g_{ij}g_{kl}}{g_{ik}g_{jl}}
+\]
+is independent of bases and invariant under world projectivities.
+Two ordered fours with different underlying index sets have different
+ratios generically. Vary a line exclusive to one set. In its ratio
+the two factors involving that line pair it with different partners.
+One can meet either partner and miss the other, so the ratio varies,
+whereas the second ratio stays fixed. There are finitely many choices.
+A projectivity of the stated quintuples therefore preserves each
+four-element subset under the indicated matching. Intersecting these
+subsets recovers each index. Triviality of the pointwise stabilizer
+follows from the graph argument in Proposition~\ref{prop:world}.
+Applying this conclusion to the composition of one projectivity with
+the inverse of the other proves the overlap assertion.
+
+For the second assertion it is essential to allow special $U$.
+The irreducible $D_U$ has dimension at most 11, so containment
+$D_T\subseteq D_U$ would give equality. We show that equality forces
+ordered equivalence. By Proposition~\ref{prop:six} and
+Lemma~\ref{lem:generic}, there is a dense open $O\subset Y_6^9$ over
+which every valid lift satisfies the world conditions of
+Proposition~\ref{prop:world}. Write $\mathcal P_T$ for the open set
+of valid cameras on $T$ and $\phi_T(C)=f_{6,1}(T,C)$. For general $T$,
+\[
+ O_T=\{\mathbf C\in\mathcal P_T^9:f_{6,9}(T,\mathbf C)\in O\}
+\]
+is dense open. Indeed, dominance makes the inverse image of $O$ dense
+open in the source. Its projection contains a dense open set of
+sextuples $T$. For each such $T$, the set $O_T$ is nonempty and
+open in the irreducible product $\mathcal P_T^9$.
+
+Fix such a $T$. For any $U$ with $D_U=D_T$, the constructible set
+of valid images of $U$ contains a dense open $V_U\subset D_T$.
+Dominance of $\phi_T$ gives
+\[
+              O_T\cap\bigl(\phi_T^{-1}(V_U)\bigr)^9\ne\varnothing .
+\]
+The nine cameras may depend on $U$. Their images admit a valid lift
+with world $U$ and belong jointly to $O$. Thus $U$ too satisfies the
+required conditions, and Proposition~\ref{prop:world} gives ordered
+equivalence. For inequivalent sextuples, $D_T\cap D_U$ is
+therefore proper in $D_T$. Its inverse image under the valid camera
+map on $T$ is proper in the irreducible eleven-dimensional camera
+space, as claimed.
+\end{proof}
+
+Two consequences will be used repeatedly. First, if a matching of
+at least six labels is not realized by a projectivity, it has a
+six-label restriction with the same defect. Otherwise fix five labels
+and add each other one in turn. The resulting projectivities agree
+by Lemma~\ref{lem:overlap}. Second, given the general world $A$,
+any six observations in a general clean view determine their source
+labels and camera. Indeed the finitely many other ordered sextuples
+in $A$ are inequivalent by the five-line assertion and hence excluded
+by the dimension bound. For the correct sextuple the camera is unique
+by Proposition~\ref{prop:world}.
+
+\paragraph{Five observations.}
+For any five specified lines of a general world, the camera map to
+five ordered image lines is dominant with general fiber open in a
+projective line. Indeed, add a sixth general line. At a general
+world and camera the incidence matrix of Proposition~\ref{prop:world}
+has rank 11. Its unique row dependence has a nonzero coefficient
+pair in every two-row block. At least one pair is nonzero, and by
+symmetry of the labels each such open condition holds generically.
+Deleting any block thus leaves ten independent rows. Validity is
+open in the resulting projective kernel, so the general fiber has
+dimension one and the image has dimension ten. This also applies
+when the five target observations come from a different choice
+of five lines in $A$, since those targets are general.
+
+\subsection{Bounding the family of competing worlds}
+Call a partial bijection realized by a projectivity an
+\emph{alignment}. Fix the combinatorial choices of common matchings.
+For an upper bound on dimension we can ignore the discarded entries.
+We work over $\CC$ and impose generality before the adversary acts.
+
+\paragraph{The cost of an additional view.}
+For fixed $A,B$, suppose a common matching has at least six pairs
+and is not an alignment. By Lemma~\ref{lem:overlap} and its first
+consequence, the true cameras admitting this matching have dimension
+at most ten. Existence of a valid competing camera is a constructible
+condition obtained by projecting the incidence of camera pairs.
+For $r$ such views the product of the admissible sets has dimension
+at most $10r$. Thus if a family of worlds in fixed coordinates has
+dimension at most $q$, the admissible true camera tuples have
+dimension at most $q+10r$. This excludes a general tuple when $r>q$.
+
+\paragraph{Starting with partial views.}
+Select $s$ views and retain only the common matches. Suppose two
+selected views have at least five competitor labels in common. The
+corresponding competitor centers must be distinct. Otherwise a
+plane homography would relate the two ordered quintuples of true
+observations. By Lemma~\ref{lem:two} they are jointly general for
+any fixed choices of entries in the two views, whereas a homography
+orbit has dimension at most eight in a space of dimension ten.
+
+Let $Z$ be the closure of the true partial image as the true world
+and the $s$ cameras vary, and put $R=\dim Z$. Fix these generators
+at a general point, giving $y\in Z$. Order the retained competitor
+outputs by the prescribed matchings. Its observation map $f'$ then
+has the same target, even if the missing labels differ. Its source
+has dimension $4n+11s$. Only components of $(f')^{-1}(Z)$ dominating
+$Z$ can contribute over general $y$. On each such component the
+fiber dimension theorem gives the bound
+\[
+        F_y=(f')^{-1}(y),\qquad \dim F_y\le4n+11s-R
+\]
+when the fiber is nonempty. No equality of image closures is needed.
+
+Let $\mathcal P$ be the space of rank-three cameras up to scale.
+For $r$ further views with at least six pairs each, consider the
+constructible incidence $\mathcal I_y\subset F_y\times\mathcal P^r$.
+A pair consists of a competitor lift and $r$ true cameras for which
+the indicated matches are possible on that lift and none of the
+$r$ matchings is an alignment. The fibers over $F_y$ have dimension
+at most $10r$. Project instead by $\pi$ to the true cameras. Each
+nonempty fiber contains the full projective orbit of a competing
+lift, since a coordinate change transforms its $s$ cameras and all
+witnessing cameras together. The orbit is free by the distinct
+centers and Lemma~\ref{lem:two}. Hence
+\begin{equation}\label{eq:camera-cost}
+ \dim\pi(\mathcal I_y)\le\dim F_y+10r-15
+             \le (4n+11s-15-R)+10r .
+\end{equation}
+Thus $r>4n+11s-15-R$ rules out these matchings. Unused views may
+vary freely. A dimension drop over general choices of the generators
+fixed first gives a proper exceptional closure in the full source
+by the fiber dimension theorem. View choices, assignments, discarded
+positions and alignment patterns are finite in number for fixed $n,m$.
+We exclude their exceptional closures simultaneously.
+
+\paragraph{Three views.}
+Order the views so that $d_1\le\cdots\le d_m$. Whenever
+$D=d_1+d_2+d_3\le3$, take $s=3$. Any two of these views have at
+least $n-3$ competitor labels in common. Choose nine true labels
+including every label omitted in the three views. By
+Proposition~\ref{prop:degree} their ordered map is dominant.
+Forgetting the specified entries leaves dimension $54-2D$, even
+if one label is absent throughout. With these nine lines and the
+cameras fixed, the first two projections of each additional line
+vary freely by Lemma~\ref{lem:two}. Therefore
+\begin{equation}\label{eq:three-rank}
+ R\ge54-2D+4(n-9),\qquad 4n+33-15-R\le2D .
+\end{equation}
+In particular $r>2D$ suffices in \eqref{eq:camera-cost}.
+
+\begin{lemma}[Agreement on all but one line]\label{lem:partial-three}
+For $m\ge m_0$ every valid competitor shares at least $n-1$ spatial
+lines with $A$ after a projectivity and renaming.
+\end{lemma}
+\begin{proof}
+It suffices to prove this for $m=m_0$. Restricting to that many
+views preserves feasibility and both worlds. Write $g$ for the
+number of views with $d_j\le2$.
+
+\smallskip\noindent\emph{Aligning $n-2$ lines.}
+First suppose $b\ge2$. By \eqref{eq:survivors}, $E\ge6$, so at least
+three views have $d_j\le1$. In particular $D\le3$. Charging the
+remaining $m_0-g$ views with $d_j\ge3$ at their minimum cost gives
+\[
+ D+3(m_0-g)\le2nb,\qquad
+ 3g\ge(n+3)b+3+D\ge27+D .
+\]
+It follows that $g-3>2D$. Indeed $g\ge9$ for $D\le2$ and $g\ge10$
+for $D=3$. Without an alignment of $n-2$ lines, the $g-3$ further
+matchings of size at least $n-2$ would all fail to be alignments,
+contradicting \eqref{eq:camera-cost} and \eqref{eq:three-rank}.
+For $b=1$ the same conclusion follows from
+Appendix~\ref{app:one-charge}. There the smaller surplus $E\ge4$
+requires first aligning $n-3$ lines.
+
+\smallskip\noindent\emph{The remaining two lines.}
+Suppose the largest alignment has size $n-2$ and use it to identify
+the fixed lines. In every view with $d_j\le1$, at least $n-3\ge6$
+fixed competitor labels occur in the matching. Their six true
+observations determine the labels and camera by
+Lemma~\ref{lem:overlap} and its consequences. Thus the competitor
+uses the true camera in those views. The two remaining competitor
+lines together occur at least $E$ times in these
+matchings, since each such view includes at least $2-d_j$ of them.
+
+Each such line can occur in at most two of these views. Indeed, its occurrence in
+three views would give three true back-projection planes containing
+it. Two planes from the same true label intersect in that true line,
+which would duplicate a fixed line or enlarge the alignment. For
+two different labels the intersection is distinct from every true
+line, since the true lines are pairwise skew. At most one plane
+contains both this intersection and the third specified true line.
+An independent general third center avoids that plane. These open
+conditions apply to all the finitely many choices of triples.
+
+Consequently $2b+2\le E\le4$. This leaves only $b=1$ and $E=4$.
+Equality with the signed sum in \eqref{eq:survivors} forces every
+$d_j\le2$. Each remaining line occurs twice among the views with
+$d_j\le1$, so those views determine both lines by plane intersection.
+There are at most four such views, leaving at least $n-2$ with
+$d_j=2$. Fix the first set of views and its finitely many candidate
+worlds. In the remaining views any matching that fails to be an
+alignment is excluded by the ten-dimensional camera bound.
+
+Two alignments of size $n-2$ share at least $n-4\ge5$ domain labels,
+so they combine by Lemma~\ref{lem:overlap}. Maximality therefore
+makes the alignment unique. In every $d_j=2$ view, charges on each
+side are confined to its two complementary labels. Their combined
+budget is four, yet each such view uses at least two charges. This
+contradicts the presence of at least $n-2$ such views.
+\end{proof}
+
+\subsection{The last line and the equality case}
+\begin{proof}[Proof of Theorem~\ref{th:line-errors}]
+Suppose a different world explains the received sequence. Align
+$n-1$ lines by Lemma~\ref{lem:partial-three}. Write $A_i$ and $X$
+for the two different lines and call all others fixed. For real
+inputs the alignment is real by uniqueness on five lines and
+conjugation. Thus the complex dimension bounds also apply over
+$\RR$.
+
+Give each error on the differing line weight one and each error
+on a fixed line weight $1/2$, summing over both explanations.
+If $d_j\ge3$, the weight in this view is at least $d_j/2>1$
+regardless of the cameras. If $d_j\le2$, the matching contains
+at least $n-3\ge6$ fixed competitor labels, so the camera is the
+true one. In such a view let $F$ denote the fixed projections,
+$f_k$ the projection of fixed label $k$, and $a,x$ the projections
+of $A_i,X$. Both $a,x$ lie outside $F$ by validity. At most one
+such view has $a=x$, since two distinct back-projection planes of
+$A_i$ intersect exactly in $A_i$.
+
+When $a\ne x$, errors on both sides cost at least one in total.
+If one side is clean, the other must charge its differing line,
+whose projection is absent from the received image. Thus all
+but at most one view cost at least one. The total weight satisfies
+\begin{equation}\label{eq:weighted-errors}
+          m-1\le W\le 2b+\tfrac12\,2(n-1)b=(n+1)b .
+\end{equation}
+This excludes every different world under \eqref{eq:line-threshold}.
+
+\smallskip\noindent\emph{Two worlds at equality.}
+At $m=m_0$ both inequalities in \eqref{eq:weighted-errors} are
+equalities if another world exists. No view can have $d_j\ge3$,
+so the two camera sequences agree. Every label exhausts its budget
+in both explanations. Exactly one view has $a=x$ and is clean on
+both sides. All other views cost exactly one. In particular when
+one side is clean the charge on the differing line uses the entire
+weight of that view. The possibilities are as follows.
+\begin{center}
+\begin{tabular}{@{}cllc@{}}
+\toprule
+Views & Charge in $A$ & Charge in $B$ & Received image\\
+\midrule
+$1$ & none & none & $F\cup\{a\}$, $a=x$\\
+$b$ & $i$ & none & $F\cup\{x\}$\\
+$b$ & none & $i$ & $F\cup\{a\}$\\
+$b$ per $k\ne i$ & $k$ & $k$ & $(F\setminus\{f_k\})\cup\{a,x\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, if both explanations err, equality forces both to charge fixed
+labels. Charging different labels would require the received image to
+contain all $n+1$ distinct members of $F\cup\{a,x\}$. Thus they charge
+the same $k$, but assign different occurrences to it. The surviving
+projections already fill all $n$ slots. Thus a word admitting two
+worlds at this length has no repeated entry within a view.
+
+Fix the true generator and the word. The $nb$ views differing from
+the true images are determined by these data. Each contains just one
+new value, the projection of $X$. Their back-projection planes all
+contain $X$ and cannot all be identical, since $nb\ge9$ and our choice
+of centers precludes four in one plane. Two distinct planes determine
+$X$ uniquely. The view with $a=x$ rules out replacing a different
+label by this same $X$, since $X$ and $A_i$ would then coexist with
+identical projections in that view. Hence there is at most one
+alternative unordered world.
+
+It remains to exclude a further camera sequence on $A$ itself
+when the second world exists. With the original cameras, each of
+the $nb$ changed views needs at least one charge. Changing a camera
+allows at most five common correct occurrences with the original
+explanation, by six-line identification. Since that explanation
+charges at most one label per view, a new camera costs at least
+$n-6$ charges in a changed view and $n-5$ in an intact one.
+Either change raises the minimum total above $nb$. Every explanation
+on the other world has already been compared with the original one
+by the equality argument. This proves agreement of all cameras.
+
+\smallskip\noindent\emph{Attainment over both fields.}
+Prescribe a dense open set of clean generators for each side at
+length $(n+1)b+1$. Choose the true generator in their intersection,
+also imposing the preceding generic conditions. In the back-projection
+plane of $A_i$ in the first view, choose a different line $X$ close
+to $A_i$. Lines in that plane form a projective plane. We can avoid
+the center and preserve validity and the prescribed opens with all
+cameras unchanged. The same choice is possible in a real neighborhood.
+The first projections agree and all later projections differ by
+two-view intersection. The worlds are inequivalent even after renaming,
+since a projectivity sending the second world to the first would
+send five fixed lines into $A$ and hence be the identity by
+Lemma~\ref{lem:overlap}.
+
+Use the first row of the table in view one and partition the remaining
+views according to the other rows. Each explanation makes at most one
+substitution per view and exactly $b$ per label. Thus the same received
+word has two admissible origins. Restricting both clean sequences and
+the word to the same shorter index set preserves feasibility. Pulling
+back any prescribed opens for that shorter length before making the
+construction proves sharpness at every smaller length.
+\end{proof}
+
+\subsection{How many cameras can change?}
+
+Fix a general true generator and compare it with an explanation
+on the same unordered world. By Lemma~\ref{lem:overlap} there is
+a unique alignment of the two worlds. We compare
+cameras after that alignment, up to individual scales.
+
+For two multisets $U,V$ of size $n$, the substitution distance is
+$n-|U\cap V|$, counting multiplicities \cite[Thms.~1--2]{KTMulti}.
+Indeed one can retain precisely their multiset intersection. The
+finite-alphabet comparison applies on the finite union of the
+supports involved. On a fixed general world, the minimum distance
+from the image of a general camera to that of any other valid camera
+is $n-5$. Six shared projections force equality, while the construction
+below keeps five. The usual
+twice-the-error-budget test accounts for the first case of
+\eqref{eq:camera-distance}. Attainment in multiple views also
+requires distributing the charges across spatial labels.
+
+\begin{theorem}[Camera disagreement on a fixed world]\label{th:cameras}
+Let $n\ge9$, $b\ge1$, $1\le c\le n$ and $m\ge1$. Under line
+substitutions alone, the maximum number of cameras that can differ
+from the true cameras in a single competing explanation on the same
+world is
+\begin{equation}\label{eq:camera-distance}
+ H_c(n,b,m)=
+ \begin{cases}
+ 0 & 2c<n-5,\\
+ \min\{m,\lfloor 2nb/(n-5)\rfloor\} & 2c\ge n-5 .
+ \end{cases}
+\end{equation}
+The maximum ranges over admissible received sequences and competitors.
+It is attained on any prescribed set of that many indices over either
+field.
+\end{theorem}
+\begin{proof}
+Put $k=n-5$. Six common correct occurrences force the true camera by
+the second consequence of Lemma~\ref{lem:overlap}. Thus every differing view
+has $d_j\ge k$ and consumes at least $k$ charges across the two
+explanations. This requires $2c\ge k$, and $h$ differences require
+$hk\le2nb$.
+
+Suppose $2c\ge k$. Number the $h=H_c(n,b,m)$ prescribed views
+from $0$ to $h-1$ and identify the labels with $\mathbb Z/n\mathbb Z$.
+Set $p_j=\lceil jk/2\rceil$ for $j\ge0$. Reduce the integers in
+each of the following half-open intervals modulo $n$ to obtain
+two label sets in view $j$.
+\[
+ S_j=[p_j,p_{j+1}),\qquad T_j=[p_{j+1},p_j+k).
+\]
+They are disjoint, cover $k$ labels and each have size at most
+$\lceil k/2\rceil\le c$. Before reduction the $S_j$ concatenate
+to one interval. So do the $T_j$, since $p_{j+2}=p_j+k$. Their
+respective total lengths are $\lceil hk/2\rceil$ and
+$\lfloor hk/2\rfloor$, both at most $nb$. Each label therefore
+appears at most $b$ times on each side.
+
+For each prescribed view keep the images of the five lines outside
+$S_j\cup T_j$ fixed. If $u_i,v_i$ span such a line and $\ell_i$ is
+its image under the true camera $C_j$, the equations
+\[
+             \ell_i\tr P_j u_i=\ell_i\tr P_j v_i=0
+\]
+give ten homogeneous linear constraints on twelve entries. The
+solution space contains a projective line through $C_j$. Choose
+a different valid $P_j$ nearby. None of its other projections belongs
+to the true image set, since by validity that would yield a sixth
+common observation and force $P_j=C_j$.
+
+Receive the projection under $P_j$ on labels in $S_j$ and under
+$C_j$ everywhere else, then forget the order. Using these assignments
+the true explanation charges precisely $S_j$ and the competitor
+precisely $T_j$. Keep all other views identical and clean. The
+construction works in real neighborhoods as well, and sufficiently
+small choices preserve any prescribed generic conditions holding
+at the starting generator.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrc@{\qquad}rrr@{}}
+\toprule
+$n$ & $b$ & Views for the world & $c=1$ & $c=2$ & $c=n$\\
+\midrule
+9 & 1 & 12 & 0 & 4 & 4\\
+9 & 2 & 22 & 0 & 9 & 9\\
+9 & 3 & 32 & 0 & 13 & 13\\
+10 & 2 & 24 & 0 & 0 & 8\\
+20 & 3 & 65 & 0 & 0 & 8\\
+\bottomrule
+\end{tabular}
+\caption{Maximum numbers of differing cameras at the threshold for
+world recovery under three per-view limits.}\label{tab:camera-distance}
+\end{table}
+
+For $c=2$, Table~\ref{tab:camera-distance} shows the transition
+between nine and ten lines. At $n=9,b=2$, take $p_j=2j$. Nine
+views use four consecutive labels each, split into pairs. Each
+side charges every label twice. The other thirteen views can be
+clean. Adding any number of clean views preserves the disagreement.
+More generally, for $2c\ge n-5$ there is no finite view threshold
+for recovery of \emph{all} cameras. For $2c<n-5$ the world threshold
+also guarantees all cameras and hence the clean projections with
+their correspondence.
+
+\subsection{Combining the two error budgets}
+Now an explanation may designate at most $t$ indices as whole-image
+replacements. No agreement is required there and those indices are
+exempt from both substitution limits. On every other index the preceding
+multiset and assignment rules apply. The designated indices can differ
+between explanations.
+
+For world recovery only pairs of explanations with different
+worlds need to be separated. This objective has a parallel in
+function-correcting codes \cite[Def.~1]{FCC}, where protection
+depends on the value of a prescribed function of the message.
+Here the geometric ambiguity at the line threshold supplies the
+two worlds needed for sharpness. The additional $2t$ views follow
+by the usual comparison of two error sets.
+
+\begin{cor}[Mixed errors]\label{cor:mixed}
+For $n\ge9$, $1\le c\le n$ and nonnegative integers $b,t$, the
+least number of views guaranteeing generic world recovery over
+either field is
+\[
+ M_n(b,t)=
+ \begin{cases}
+ q_n+2t & b=0,\\
+ (n+1)b+2+2t & b\ge1 .
+ \end{cases}
+\]
+\end{cor}
+\begin{proof}
+For $b=0$ apply Theorem~\ref{th:errors}. For $b\ge1$, discard the
+union of the two proposed sets of whole-image replacements. At least
+$m-2t$ indices remain. Both explanations satisfy the line budgets
+on this common subsequence. Impose Theorem~\ref{th:line-errors} in
+advance on every possible remaining subsequence of sufficient length.
+The worlds agree if $m-2t\ge(n+1)b+2$.
+
+Conversely, take the ambiguous word of length $(n+1)b+1$ constructed
+above. Extend each underlying clean generator by $2t$ general cameras.
+As in Section~\ref{sec:consensus}, first project any prescribed dense
+opens for the full sequences to the prefix spaces and choose the two
+prefixes in the resulting opens. Then each extension is available on
+a nonempty open of the camera product, also over $\RR$ for real
+prefixes. Append the first $t$ new images of $A$ and the last $t$
+new images of $B$ to the received word. Each explanation designates
+the other side's contribution as whole-image replacements and retains
+its original line charges on the prefix. Restriction to common indices
+again yields all shorter lengths.
+\end{proof}
+
+For $n=9$ and $b=1$, the equality table gives eleven images, with
+one clean on both sides, two clean on just one side and eight damaged
+on both sides. A twelfth view guarantees recovery under the line
+budgets. Allowing one additional whole-image replacement raises the
+guarantee to fourteen. 
+
+\paragraph{A finite decoding procedure.}
+At the mixed threshold with $b\ge1$, at least
+$m-t-nb\ge b+2+t\ge3$ views are completely clean. Try every choice
+of $t$ whole-image indices to set aside, padding the actual set if
+necessary. In the correct choice at least $m-2t-nb\ge3$ intact
+views remain. Try every triple of remaining views and every alignment.
+For nine tracks enumerate the isolated ordinary solutions in the
+normalized projective bundle of Section~\ref{sec:nine}, where the
+world projectivity and camera scales have been removed. Lift each
+additional track by intersecting two back-projection planes and
+checking the third projection. Retain only valid lifts, and over
+$\RR$ require real worlds and cameras throughout. Degenerate trials
+can be skipped whenever the required isolated solution or intersection
+is absent. Some clean trial contains the true solution by
+Proposition~\ref{prop:degree}.
+
+A damaged view may contain fewer than six genuine projections.
+To test a candidate world, enumerate in each remaining view all
+bijections to the received occurrences and all sets $S$ of at most
+$c$ labels on which errors are allowed. For the labels outside $S$
+impose the homogeneous linear incidence equations for the assigned
+image lines. Test whether the solution space contains a valid camera.
+In coordinates on this linear space, rank three, rank two on each
+line and pairwise distinct images are open conditions. For each,
+check that at least one defining minor or cross-product component
+for nonvanishing is a nonzero polynomial. The product of the chosen
+polynomials is nonzero, so all conditions can be met simultaneously
+over either infinite field. A witness can be found by evaluating
+on a grid with more points per coordinate than the product's degree.
+Record each feasible $S$ with a camera and bijection. An accidental
+match inside $S$ only reduces the actual cost.
+
+Use dynamic programming with initial state $0$ in
+$\{0,\ldots,b\}^n$. In each view add the indicator vector of
+one recorded $S$ and discard states outside the box. Store a
+predecessor and witnesses for each reachable state. A surviving
+final state gives a joint explanation since cameras can be chosen
+independently. At indices set aside we may reuse any valid camera
+on the candidate world. Conversely a feasible explanation supplies
+its actual error sets, so the true trial survives. When $c=1$ the
+same selection is a capacitated bipartite matching, with one option
+per label and a further option for no error.
+
+Every successful trial gives the true world by
+Corollary~\ref{cor:mixed}. The recovered cameras are witnesses and
+may differ from the originals. The procedure is finite for algebraic
+inputs with exact arithmetic, or in a model providing exact polynomial
+solving and equality tests. It can require factorial enumeration.
+
+\section{Real matchings below the threshold}\label{sec:real}
+The parity argument for nine lines concerns one ordering at a time.
+A different construction shows that all orderings can be possible
+simultaneously.
+\begin{prop}\label{prop:real}
+For $n=9$ and $n=8$ there is a nonempty Euclidean open set of real
+three-view inputs admitting all $(n!)^2$ matchings. For nine lines
+each matching there has at least two real worlds.
+\end{prop}
+\begin{proof}
+Temporarily allow $x_1=\cdots=x_4=e_3$ in the first image. Write
+$x=(s,t)$ with $s$ a two-vector and seek
+\[
+ Px=(Ls,t+us),\qquad Qy=(By,vy),\qquad Rz=(z,0),
+ \qquad Px_i=\alpha_i Qy_i+\beta_i Rz_i .
+\]
+Here $L$ is $3\times2$, $B$ is $3\times3$, $u,v$ are rows and
+$B_{11}=L_{11}=1$. First solve $By_i\sim z_i$ on the four repeated
+positions, using two projective frames. For the remaining five solve
+$(By_i\times z_i)\tr Ls_i=0$ for the five free entries of $L$.
+The first three coordinates now determine $\alpha_i,\beta_i$ there.
+Solve the five last-coordinate equations
+\[
+        [s_i\tr\ \ -\alpha_i y_i\tr]\binom{u\tr}{v\tr}=-t_i
+\]
+where the unknown is the stacked column of $u\tr$ and $v\tr$.
+The first four coefficients follow from $\alpha_i=1/(vy_i)$ and
+the first three coordinates. All operations are rational on open charts.
+
+For an explicit regular point take $L=[e_1\ e_2]$, $u=0$, $B=I_3$,
+$v=(1,0,1)$. At the first four positions set
+$y=z=(j,k,1)\tr$ for $(j,k)\in\{0,-2\}\times\{0,1\}$ in that order,
+with $(\alpha,\beta)=(1+j,-1-j)$. For the remaining positions,
+indexed here by $i=1,\ldots,5$, take
+\[
+ \begin{aligned}
+ x&=(1,i,i^2(i+1))\tr,& y&=(i,i^2-i^3,1)\tr,\\
+ z&=(1,i,0)\tr-i^2y,&(\alpha,\beta)&=(i^2,1).
+ \end{aligned}
+\]
+Direct substitution gives the equations. The third entry of $Qy$
+is one, $Px$ has fourth entry different from the sum of its first
+and third entries, and this fourth entry is nonzero. Thus the
+intersection avoids all centers. In the order above the three
+linear systems have determinants $16,-288,4032$. The full Jacobian
+of the 36 scalar equations in the 18 free camera entries and the
+18 coefficients has determinant $-18\,579\,456$ with the conventions
+in Appendix~\ref{app:cert}.
+
+Consequently on a nonempty Zariski open of the product with the first
+four $x_i$ fixed, the rational construction gives a regular lift,
+allowing precisely that repetition. The product is irreducible, has
+dense real points and is invariant under all independent permutations
+of $y$ and $z$. Intersect the inverse translates of the open and take
+one real point there. For each ordering the real implicit function
+theorem permits unrestricted small perturbations of the images.
+Intersect these finitely many neighborhoods, separate the repeated
+lines and impose the generic conditions of Proposition~\ref{prop:degree}.
+The resulting open has the asserted property by parity. For eight
+lines forget one specified entry in each view. Every eight-line
+matching extends by matching the omitted entries together, and the
+projection of a Euclidean open product-space subset is open.
+\end{proof}
+
+\section{Missing observations in three views}\label{sec:missing}
+Duff et al.\ \cite{Visibility} distinguish camera-minimal problems
+from minimal reconstruction problems for calibrated views with
+prescribed visibility. Here we ask for uniqueness with uncalibrated
+cameras. An alternative explanation may even change which lines were
+visible together. This freedom matters for the necessity argument.
+
+Fix $n\ge10$ and three views.
+Delete individual projections from valid complete data, keeping at
+least one observation of each line. Both the true and competing
+explanations obey this requirement. Only $n$ and the observed sets
+are supplied. In particular the visibility pattern can change between
+explanations. Every completion must be valid even at deleted positions.
+Let $m_i$ count the observations in view $i$ and put
+\[
+ N=m_1+m_2+m_3,\qquad D=3n-N,\qquad K=N-2n=n-D.
+\]
+Here $D$ counts deletions, with no replacements.
+
+\begin{theorem}[Deletion limits]\label{th:missing}
+For every fixed deletion pattern and generic generators over either
+field, the camera triple is unique exactly when $D\le n-10$.
+The full reconstruction, including assignments and deleted projections,
+is unique exactly when $D\le\min(1,n-10)$.
+\end{theorem}
+\begin{proof}
+Let $a,p,s$ count true lines appearing in three, two, one views,
+respectively. Then
+\[
+              n=a+p+s,\quad D=p+2s,\quad K=a-s.
+\]
+Every competing partition of the observations into $n$ tracks with
+$u$ triples has $u-K$ singletons. In particular $u\ge K$. If $u\ge10$,
+Proposition~\ref{prop:ten} applied to every ten of its triples forces
+all of them to be true triples and the cameras to be the true cameras.
+This proves camera sufficiency.
+
+\smallskip\noindent\emph{Why fewer forced triples allow other cameras.}
+Suppose $K\le9$ and keep $h=\max(0,K)$ true triples. For each of the
+other $a-h$ triples choose a distinct true singleton, possible since
+$a-h\le s$. Split each such pair of tracks into two pairs, for example
+\[
+       (x_i,y_i,z_i),\ (x_j)\quad\longmapsto\quad
+       (x_i,y_i),\ (x_j,z_i)
+\]
+after renaming views. Keep the original pairs and surplus singletons.
+The number of world lines is unchanged. Using the original cameras
+in this split could duplicate a third image. We choose different
+cameras first.
+
+For $h=9$ there is another camera class by Proposition~\ref{prop:degree},
+also over $\RR$ by parity. For $h\le8$ the ordered $h$-track map
+is dominant by projecting from nine tracks. Use the camera chart
+\eqref{eq:trans} modulo the residual action, of dimension 18, and
+$4h$ line variables. At a general generator its differential is
+surjective by generic smoothness, giving a smooth local fiber of
+dimension $18+4h-6h=18-2h$. Since each line is fixed by two images
+at given cameras, the camera class moves. The same dimension is
+available in a real neighborhood by the implicit function theorem.
+For $h=0$ the cameras are simply free.
+
+Fix the true cameras $\cC$, the retained lines and a general alternative
+$\cC'$ as above. Vary the remaining true lines independently.
+Every proposed pair varies freely, hence back-projects under $\cC'$
+to a line avoiding the centers. We check distinctness of all projections.
+\begin{itemize}
+\item A prediction from a pair varies freely in the remaining image
+and avoids any observation of a retained track. If it coincides with
+another observed line outside the retained tracks, the corresponding
+triple belongs to $X_{\cC'}$. A true triple varies densely in
+$X_{\cC}\ne X_{\cC'}$, whereas a mixed triple varies densely in $H^3$.
+Both coincidences are generically excluded.
+\item Two predictions in the same image use four different observations
+in the other two views. They vary independently since each true line
+contributes at most two of these observations. The predictions thus
+differ generically.
+\item A remaining singleton allows a general line in its back-projection
+plane. The plane generically avoids the other centers, so projection
+from either of them restricts to a plane isomorphism. One can avoid
+all earlier coincidences while choosing these lines successively.
+\end{itemize}
+\smallskip\noindent\emph{Choosing an alternative for general original data.}
+We have varied the remaining true lines after fixing an alternative
+camera triple. We must also obtain an alternative for a general fixed tuple of
+original lines. Fix general retained generators and write $R$
+for the irreducible parameter space of the remaining true lines.
+
+For $h\le8$ let $F$ be the irreducible component of the normalized
+retained-data fiber through the smooth true point. It has dimension
+$d=18-2h>0$. On a dense open $F^\circ$ the cameras satisfy the
+conditions of Lemma~\ref{lem:transfer}, the retained lines are
+determined by two images and the camera class differs from the true
+one. Indeed the first two properties hold at the true point and
+they force any lift with the true cameras to be that point.
+Let $Z\subset F^\circ\times R$ be the incidence of failures of the
+open conditions just checked. For each $f\in F^\circ$ the fiber
+$Z_f$ is contained in a proper closed subset of $R$. Hence
+\[
+ \dim\overline Z\le d+\dim R-1,\qquad
+ \dim(\overline Z)_r\le d-1\quad\text{for general }r\in R,
+\]
+where the closure is in $F\times R$. The second bound follows by
+projecting each component to $R$ and excluding the closures of
+nondominant images. Thus a nonempty open subset of $F$ works for the
+given remaining lines. For real generators, the component through
+the smooth real point is invariant under conjugation. A small real
+neighborhood of that point is Zariski dense in $F$ by local analytic
+coordinates. It therefore contains real alternative cameras satisfying all the open conditions.
+
+For $h=9$ use the finite set of alternative classes instead. Each
+excludes only a proper closed subset of $R$ and their finite union
+is still proper. At least one alternative is real for general real
+generators by Proposition~\ref{prop:degree}.
+
+These bounds hold over general retained generators. To see the
+uniformity, form the incidence of eligible alternatives over the
+retained generators in the same camera chart. Its fibers have dimension
+at most $d$ for $h\le8$ by dominance and the general fiber dimension
+theorem, and dimension zero for $h=9$. Adding the remaining lines
+and imposing failure costs at least one dimension in either case.
+Projecting to the full original generators therefore leaves failure
+fibers of dimension at most $d-1$ in the first case and empty fibers
+in the second, on a single dense open. This proves camera necessity
+even when many true triples were originally present.
+
+\smallskip\noindent\emph{Recovering the remaining lines.}
+Assume $K\ge10$. A singleton leaves a two-dimensional family of lines
+in a plane even with known cameras. If $s=0$, then $K=a$, so every
+explanation must use exactly the $a$ true triples and pair the rest.
+Let $b_{12},b_{13},b_{23}$ count the remaining pairs of each type and
+$e_i=m_i-a$. The equations $e_i=\sum_{j\ne i}b_{ij}$, with
+$b_{ij}=b_{ji}$, determine the three counts. At fixed true cameras
+the remaining observations vary freely by Lemma~\ref{lem:two}.
+Thus every partition into such pairs gives valid intersections and
+distinct images generically. The number of partitions is
+\begin{equation}\label{eq:pair}
+          \frac{e_1!e_2!e_3!}{b_{12}!b_{13}!b_{23}!},
+\end{equation}
+by choosing the roles within each view and then matching the two
+ends of each type. Distinct partitions give distinct unordered
+completions. Indeed different candidate pairs predicting into the
+same view have different general predictions. Vary an input exclusive
+to one pair while keeping its partner fixed. The intersection line
+varies in the fixed back-projection plane, which projects isomorphically
+to the target image. These finitely many predicted values distinguish
+the pairs.
+
+For $p\ge2$ two pairs share a view and exchanging their observations
+in that view gives a second partition. For $p=0,1$ the partition is
+forced. Thus full uniqueness requires and suffices that $K\ge10$,
+$s=0$ and $p\le1$, equivalently the stated bound.
+\end{proof}
+
+\begin{cor}[One deletion]\label{cor:deletion}
+For view sizes $(n,n,n-1)$ full reconstruction is unique from $n=11$
+onwards. With sizes $(10,10,9)$ there are
+$36(10!)^2=474\,054\,819\,840\,000$ distinct completing lines over
+$\CC$ for general data, or 36 if the assignments and the empty position
+are specified. For $(12,12,10)$ there are two completions and just one
+camera class, also for general real generators.
+\end{cor}
+\begin{proof}
+For one deletion and $n\ge11$, any ten lines of the third image
+identify their subsets in the first two images. Once the camera
+triple is known all observed true triples can be found by transfer.
+The remaining pair lifts uniquely. For $(12,12,10)$ use
+\eqref{eq:pair} with $b_{12}=2$.
+
+For $(10,10,9)$ fix an order in the first view. Permute all ten
+entries of the second and all ten slots of the third, including a
+blank. At each alignment the nine triples have 36 camera classes
+and the remaining pair is general independently of them, so it
+lifts validly for all candidates. Indeed the partial ordered map
+is dominant onto $H^{29}$ by nine-track dominance followed by free
+choice of the pair. Both $H^{29}$ and $V_{10,3}$ have dimension 58.
+The exceptional closed subset of the latter outside the open of
+complete unlabeled uniqueness has dimension at most 57. Its projection
+by forgetting the chosen slot still has dimension at most 57.
+Exclude all such projections for the finitely many alignments.
+If two candidates supplied the same completing line, they would
+then give the same complete unordered reconstruction by
+Proposition~\ref{prop:ten}. Distinctness within the completed third
+view identifies the blank, so the two candidates were identical.
+\end{proof}
+
+For instance, twelve true triples together with three singletons give
+$n=15$ and $K=9$. One can recognize the twelve true triples and
+still have a different explanation using only nine. This is why a
+test based solely on counting the true complete tracks would give
+the wrong camera threshold when visibility is unknown.
+
+\section*{Formal verification in Lean}
+
+The proofs and build instructions are available at
+\begin{center}
+\url{https://github.com/satoof2/unlabeled-line-reconstruction}
+\end{center}
+
+The Lean~4 library \texttt{Unlabeled} formalizes the complete-view
+and whole-image error thresholds (Theorems~\ref{th:main}
+and~\ref{th:errors}), the line and mixed error results
+(Theorems~\ref{th:line-errors} and~\ref{th:cameras} and
+Corollary~\ref{cor:mixed}), and the three-view deletion limits
+(Theorem~\ref{th:missing}). In the error bounds the genericity
+condition is imposed on the clean generator before the adversary
+chooses any replacements.
+
+The module \texttt{Unlabeled.LabelCost} compares the two models
+with the same cameras supplied to both explanations.
+With $n\ge9$, $b\ge1$ and $1\le c\le n$, the least
+number of views for generic world recovery is $2b+2$ when the
+labels are supplied and $(n+1)b+2$ when each explanation can assign
+the observations independently. The lower bounds use inequivalent
+worlds with identical cameras. This isolates the cost of unknown
+correspondence, $(n-1)b$ views.
+
+For Proposition~\ref{prop:degree}, the formal proof counts the
+$36$ complex solutions for general ordered data and checks simplicity
+by invertible derivatives in normalized local coordinates.
+The correctness proof for the finite decoder in
+Section~\ref{sec:line-errors} assumes exact equality tests and an
+oracle listing the required isolated solutions of polynomial systems.
+The library proves that such an oracle exists by classical choice.
+It supplies neither an executable polynomial solver nor a bound on
+its running time.
+
+\section{Conclusion and open problems}
+For $n\ge6$ free lines, $q_n$ complete views suffice to recover
+the correspondence, world and cameras generically. The same number
+controls resistance to whole-image errors. Two distinct worlds with general generators can
+share $q_n-1$ views, and each additional pair of views
+beyond $q_n$ protects the world against one more replacement.
+
+Line substitutions separate world recovery from camera recovery.
+For $n\ge9$ and $b\ge1$, the world threshold is $(n+1)b+2$ whether
+the adversary may change one entry or every entry in a view.
+Camera uniqueness depends on how many substitutions can occur
+together. On a fixed general world, six observations from a general
+view determine the camera. Five leave enough freedom to change cameras at
+any prescribed set of indices up to the bound in
+\eqref{eq:camera-distance}. Under unknown deletions the separation
+can run in the opposite direction. In three views the cameras may
+be unique even when several completions of the world are possible.
+
+\paragraph{Geometry of the ambiguities.}
+What are the sharp substitution thresholds for six, seven and eight
+lines? For larger scenes, how many camera indices can vary across
+all explanations of a single received sequence, and how far apart
+can two special explanations be? Over the reals, determining the
+possible fiber sizes beyond the open sets of Section~\ref{sec:real}
+would refine the description of ambiguity below the threshold.
+
+\paragraph{Visibility and computation.}
+When $K=9$ and more than nine true triples survive, how many camera
+classes can explain the observations? For four or five views,
+overlapping triples impose compatibility conditions that could
+sharpen the deletion bounds. A computational challenge is to exploit
+such constraints to discard incorrect assignments before solving
+the full reconstruction problem. A related question is how the
+separation between competing assignments controls stability under
+perturbations of the image lines.
+
+\appendix
+\section{Exact arithmetic certificates}\label{app:cert}
+The accompanying Python files use the standard library. The checks
+can also be reconstructed from the inputs here. Modular computations
+use $p=1\,000\,003$, verified prime by trial division. The use of
+residues is one-sided throughout. Zero identities required for real
+examples are checked over the integers. Indices for minors and matrix
+entries below start at zero.
+
+\subsection{Two lifts for six lines}
+In \texttt{certificates/six.py} the rows for $A$ are those of
+Proposition~\ref{prop:six}, and the rows for $B$ span their orthogonal
+complements under the coordinate pairing. The nine $B$ cameras solve
+the incidence systems over $\mathbb Q$. For reproducibility
+the following array gives their entries in row-major order, one camera
+per row.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{rrrr|rrrr|rrrr}
+0&0&407&0&33&360&154&-1092&-396&-1212&-220&1560\\
+0&0&56&-80&-5&12&7&-132&-48&-16&0&0\\
+0&0&418&1364&-7&12&-1102&-3534&12&-8&1160&3720\\
+0&0&1&2&-28&48&-77&78&48&-32&0&0\\
+0&0&8&-64&-6&11&0&0&26&5&28&-48\\
+0&0&220&-220&117&-127&105&-180&-386&-84&-70&120\\
+0&0&5920&-11840&211&-1317&640&-7680&-4863&-439&1200&-14400\\
+0&0&48&16&13&-3&8&-96&-66&-106&-8&96\\
+0&0&20&-60&-23&54&-15&-10&54&68&150&100
+\end{array}
+\]}
+Check rank three, nonzero pairwise nonproportional projected lines
+in each view, and proportionality across the lifts at corresponding
+positions. For each lift separately use the raw cross products in
+\eqref{eq:jac}. The 108 rows are ordered by view, line and basis vector.
+Use 108 camera entries followed by 48 basis entries in line, vector,
+coordinate order. Eliminate rows in order, reducing against each
+previous normalized row in pivot order, then using the leftmost
+nonzero residual entry as the next pivot. Both matrices have 108
+pivots, with products $177120$ and $67331$ modulo $p$. For the extra
+view check all $6!$ determinants for $B$ modulo $p$ by the same
+elimination.
+
+\subsection{Conormal computations}\label{app:conormal}
+The files \texttt{seven.py} and \texttt{eight.py} use the first two
+coordinate two-planes followed by row bases $[I_2\mid T]$ with
+\[
+ T=I_2,\quad\diag(2,5),\quad
+ \begin{pmatrix}7&3\\1&11\end{pmatrix},\
+ \begin{pmatrix}4&-2\\8&9\end{pmatrix},\
+ \begin{pmatrix}6&3\\-7&2\end{pmatrix},\
+ \begin{pmatrix}8&4\\9&13\end{pmatrix}.
+\]
+Omit the last matrix for seven lines. Use as variables the diagonal
+entries, the three free entries of the next matrix in row order
+(the lower left is fixed), then the full remaining matrices in row
+order. Append the camera variables in order of view. The first eleven
+row-major entries of each camera are given below and entry twelve is
+one. Omit the last row for eight lines.
+\[
+\begin{array}{rrrr|rrrr|rrr}
+2&3&5&7&11&13&17&19&23&29&31\\
+2&7&4&1&8&3&6&5&9&2&6\\
+1&5&6&4&2&-3&2&8&-2&6&7\\
+1&-3&3&7&1&2&-1&6&9&7&3\\
+4&5&1&2&-2&1&3&9&1&4&6
+\end{array}
+\]
+Use reduced echelon kernel bases with free coordinates set successively
+to standard vectors in increasing order, applying the same convention
+to transposes for left kernels. The ranks of $J_{m-1},J_m$ are
+$(56,68)$ and $(48,61)$, respectively. The bordered determinants
+$\det[J_m\ E]$ are $226526$ and $882741$.
+
+For the four-view calculation in Appendix~\ref{app:one-charge},
+take the $64\times61$ matrix $J_4$ for eight lines. Delete rows
+$2i,2i+1$ for each $0\le i<32$ in turn. All 32 resulting ranks
+are 61 modulo $p$, as checked in \texttt{eight.py}. The image
+coordinate change $U$ in Lemma~\ref{lem:tests} is invertible
+within each pair of rows, so this deletes precisely one image
+line from the differential. The nonzero minors certify dimension
+61 for the general partial image, the maximum allowed by the
+dimension of the complete image.
+
+For test (A) take last-camera directions $0,4$ for seven lines and
+$0,4,8$ for eight. Flatten $\dot R K$ in row order. The indicated
+columns of the resulting matrix have determinants
+\[
+\begin{array}{c|c|r}
+ n&\text{columns}&\det\bmod p\\\hline
+ 7&0,12&775314\\
+ 8&0,1,13&692652
+\end{array}
+\]
+For eight lines the top left two-by-two minor of the first unflattened
+matrix is $758919$. For test (B), the top left entry in
+\eqref{eq:pencil} for seven lines is $747319$. For eight lines take
+columns $(0,4,8)$ and row triples
+$(0,1,2),(0,1,3),(0,1,4),(0,2,3)$.
+Using one minor per row, evaluation at $(1,0),(1,1),(1,-1),(0,1)$
+gives
+\[
+ \begin{pmatrix}
+299041&765004&388552&129736\\
+466432&5604&411661&152058\\
+231352&454851&187808&663404\\
+755634&169993&665778&451324
+ \end{pmatrix},\qquad \det\equiv947358\pmod p .
+\]
+The independence test concerns the polynomials themselves. Merely
+checking rank at four parameter values would not suffice.
+
+\subsection{Nine lines}
+The file \texttt{nine.py} expands the coefficients in
+\eqref{eq:36} by the binomial theorem and verifies the integer example
+of Proposition~\ref{prop:real}. For $B$ use equations
+$z_3(By)_j-z_j(By)_3=0$, $j=1,2$ in one-based notation.
+For the full determinant use the residual
+$Px_i-\alpha_iQy_i-\beta_iRz_i$ in track and coordinate order.
+Columns are the free entries of $L,u,B,v$ in row order followed by
+the pairs $\alpha_i,\beta_i$. Determinants are computed by fraction-free
+elimination.
+
+\subsection{Examples at the line-error boundary}\label{app:line-examples}
+The script \texttt{certificates/line\_errors.py} checks the equality
+construction in Section~\ref{sec:line-errors} for
+\[
+ (n,b,t)\in\{(9,1,0),(9,1,1),(9,2,0),(10,1,0),(12,2,2)\}.
+\]
+These give $11,13,21,12,31$ views, respectively, one below each
+threshold. The first camera drops the fourth coordinate. Increasing
+the fourth entry of one basis vector of the last line by one preserves
+its first projection. The script checks that the multisets of ordered
+four-line ratios $\rho_{ijkl}$ differ between the two worlds, proving
+inequivalence under any renaming. It checks clean validity, equality
+of the received multisets, and both sets of budgets. In the prefix,
+the new projections back-project to planes containing $X$ by exact
+integer incidence, and a nonzero minor modulo $p$ shows that two
+of these planes are distinct.
+
+\subsection{Examples of camera disagreement}\label{app:camera-examples}
+The file \texttt{certificates/camera\_errors.py} implements the
+interval construction of Theorem~\ref{th:cameras} for
+Table~\ref{tab:camera-distance}. For each positive entry it keeps
+five projections per changed camera and solves the corresponding
+ten equations over $\mathbb Q$. It checks validity, exactly five
+shared projections, the received image and both charge sets, including
+the budgets across views. The unaltered views are also generated.
+\section{Alignment when each line can be charged once}\label{app:one-charge}
+
+We prove the remaining step in Lemma~\ref{lem:partial-three} for
+$b=1$ and $m=m_0=n+2$. Our goal is to align $n-2$ lines. Keep
+the notation of Section~\ref{sec:line-errors}, with the $d_j$ in
+increasing order. Write
+\[
+ z=\#\{j:d_j=0\},\qquad g=\#\{j:d_j\le2\},\qquad
+ u=\#\{j:d_j\le3\}.
+\]
+We use only $\sum d_j\le2n$ and $E\ge4$ from \eqref{eq:survivors}
+to choose the initial views. In particular we allow $d_j=n$.
+
+\subsection{Aligning all but three lines}
+
+Suppose no such alignment exists. Every view counted by $u$ has
+at least $n-3\ge6$ matched pairs and its matching fails to be an
+alignment. For $D=d_1+d_2+d_3\le3$, the three-view estimate
+\eqref{eq:three-rank} gives a contradiction if $u-3>2D$.
+We check where this test suffices.
+
+\smallskip\noindent\emph{At least two zeros.}
+The third entry is at most two, since otherwise the last $n$
+entries would sum to at least $3n$. There are at most
+$\lfloor n/2\rfloor$ entries of size four or more, so
+$u-3\ge n-1-\lfloor n/2\rfloor\ge4$. This suffices if $D\le1$.
+If $D=2$, the budget forces the last $n$ entries all to be two,
+so $u-3=n-1>4$.
+
+\smallskip\noindent\emph{One zero.}
+Since $E\ge4$ there are at least two ones and $D=2$. Allocating
+one unit to each positive entry leaves at most $n-1$ units, and
+each entry above three needs at least three more. Hence
+$u-3\ge n-1-\lfloor(n-1)/3\rfloor>4$.
+
+\smallskip\noindent\emph{No zeros.}
+Now at least four entries are ones, so $D=3$. The same count gives
+$u-3\ge n-1-\lfloor(n-2)/3\rfloor$, which exceeds six for $n\ge10$.
+For $n=9$ only $u=9$ remains. Nine positive entries and two entries
+of at least four use at least 17 of the 18 units. Thus the only
+possible sorted lists, with exponents denoting repetitions, are
+\[
+                  (1^9,4,4),\qquad (1^9,4,5),\qquad (1^8,2,4,4).
+\]
+
+\paragraph{Four views in the exceptional case.}
+Choose four views with $d_j=1$. We claim their true partial image
+has dimension $R\ge61$. Temporarily drop a true label missing most
+often, say $a$ times, $1\le a\le4$. Among the other eight lines
+there are $4-a$ missing entries. The complete four-view image of
+these eight lines has dimension 61 by Lemma~\ref{lem:tests}.
+If $a\ge2$, forgetting the entries loses at most $2(4-a)$ dimensions.
+With the other lines and cameras fixed, restoring the dropped line
+adds $2(4-a)$ dimensions since its images in at most two views
+vary freely by Lemma~\ref{lem:two}.
+
+If $a=1$, there are three missing entries on the eight lines.
+Forgetting the first retains dimension 61 by the calculation in
+Appendix~\ref{app:conormal}. The other two deletions leave dimension
+at least 57. The dropped line is seen in three views, and varying
+it adds at least four dimensions from any two. This proves the
+claim in all cases.
+
+Any two of the four views share at least seven competitor labels.
+In \eqref{eq:camera-cost} we now have
+\[
+          4n+11s-15-R\le36+44-15-61=4,\qquad r=u-4=5.
+\]
+This gives the required contradiction and proves the existence
+of an alignment of $n-3$ lines.
+
+\subsection{Reducing the number of free lines to two}
+
+Suppose the maximum is $n-3$. Fix an alignment of that size and
+use it to set the competing coordinates. Call the three remaining
+competitor lines free. Every view counted by $g$ has at least $n-2$
+pairs and its matching cannot be an alignment.
+
+If $z\ge2$, use two complete matchings. At least six fixed competitor
+lines occur in each, so both cameras are the true ones. Two
+back-projection planes determine each free line. For a repeated
+true label the planes are distinct by generality, and for different
+labels they cannot coincide because the true lines are skew. This
+leaves finitely many candidates. Since
+$g\ge n+2-\lfloor2n/3\rfloor>2$, an additional view excludes them
+by the ten-dimensional bound of Section~\ref{sec:line-errors}.
+
+Assume $z\le1$. At least three views have $d_j\le1$ by $E\ge4$.
+Each includes two or three free labels in its matching. Choose two
+views with the same number of free labels. Allocating one unit to
+each positive entry leaves at most $n-1$ units. Each entry above
+two requires at least two further units, so
+\[
+                   g-2\ge n-\lfloor(n-1)/2\rfloor>4 .
+\]
+It suffices to bound the family of competing worlds left by these
+two views by four dimensions. The other $g-2$ true cameras then
+exclude it. The chosen competing cameras have distinct centers
+because their matchings share at least $n-2$ competitor labels.
+
+\paragraph{Two free labels in each matching.}
+All fixed labels occur, so both cameras are the true ones.
+An unobserved free line has four parameters, a line observed once
+has two in its back-projection plane and a line observed twice is
+fixed by intersection as above. The four observations thus leave
+at most $12-2\cdot4=4$ parameters.
+
+\paragraph{Three free labels in each matching.}
+There are at least $n-4\ge5$ fixed labels in each matching.
+The five-observation argument in Section~\ref{sec:line-errors}
+leaves at most one parameter per camera. For each free line compare
+its two back-projection planes. If they differ the line is determined.
+If they coincide it has at most two parameters. At most one
+coincidence therefore leaves at most $2+2=4$ parameters. Three
+coincidences are impossible. All three planes would contain the
+second center, so three distinct specified image lines in the
+first view would pass through its image. General true image lines
+have no such concurrence, as also follows from five-image dominance.
+
+It remains to handle two coincidences. Fix the true world and only
+the first true camera for now. For each choice of the first competing
+camera in its at most one-dimensional family, the two corresponding
+planes in that view intersect in a specified line. The second
+competing center must lie on it. A center on this line contributes
+one parameter and a camera with prescribed center contributes eight,
+the dimension of $\PGL_3$. Thus the family of pairs has dimension at
+most ten before imposing the second image data. Map it to the
+second camera's projections of five specified fixed lines. The
+five target observations from the independent second true camera
+are general in a space of dimension ten. Components with smaller
+image are excluded, and on any dominant component the general
+fiber is zero-dimensional. Thus the camera pair has no parameters
+left. The two coincident plane pairs contribute at most four in
+total. This finishes the bound and proves the alignment of at
+least $n-2$ lines used in Lemma~\ref{lem:partial-three}.
+
+\bibliographystyle{plain}
+\begingroup
+\small\raggedright
+\bibliography{references}
+\endgroup
+\end{document}

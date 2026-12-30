@@ -1,0 +1,4 @@
+/.lake/
+/paper/build/
+/paper/certificates/*.log
+.DS_Store
